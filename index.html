@@ -14,6 +14,21 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      position: relative;
+    }
+    .edge-counter {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: #1f2433;
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 20;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
     .card {
       width: 100%;
@@ -25,23 +40,9 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
     }
     .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       margin-bottom: 20px;
     }
     h1 { font-size: 1.3rem; color: #ffffff; }
-    .counter-box {
-      background: #1f2433;
-      border: 1px solid #ef4444;
-      color: #fca5a5;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
     .file-box {
       background: #11141c;
       border: 1px solid rgba(255, 255, 255, 0.07);
@@ -85,10 +86,11 @@
   </style>
 </head>
 <body>
+  <div class="edge-counter">الزوار: <span id="visitor-count">...</span></div>
+
   <div class="card">
     <div class="header">
       <h1>ملفات نسخه مهرج</h1>
-      <div class="counter-box">الزوار: <span id="visitor-count">...</span></div>
     </div>
 
     <div class="file-box">
@@ -105,7 +107,7 @@
 
     <a
       class="btn btn-telegram"
-      href="https://t.me/"
+      href="https://t.me/+IPqKzT6xsoE3YWM0"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -113,26 +115,5 @@
     </a>
 
     <p class="note">
-      * العداد يحسب الزيارات الحقيقية للصفحة عبر خدمة CounterAPI العامة. غيّر رابط التليجرام في الكود إلى رابط قناتك الفعلي.
-    </p>
-  </div>
 
-  <script>
-    const countEl = document.getElementById("visitor-count");
-    const namespace = "moharj-shorouhat-files";
-    const key = "main-page-visits";
-
-    fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`)
-      .then((res) => res.json())
-      .then((data) => {
-        countEl.textContent = data.count ?? 0;
-      })
-      .catch(() => {
-        const localCount = Number(localStorage.getItem("local_visits") || 0) + 1;
-        localStorage.setItem("local_visits", localCount);
-        countEl.textContent = localCount;
-      });
-  </script>
-</body>
-</html>
-
+      
