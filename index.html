@@ -16,9 +16,24 @@
       --text-muted: #9ca3af;
       --border: #282e3a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
-    a { text-decoration: none; color: inherit; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
     /* الهيدر */
     header {
@@ -29,6 +44,7 @@
       top: 0;
       z-index: 100;
     }
+
     .nav-container {
       max-width: 1100px;
       margin: auto;
@@ -38,14 +54,19 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+
     .logo {
       font-size: 22px;
       font-weight: 900;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .logo span { color: var(--primary); }
+
+    .logo span {
+      color: var(--primary);
+    }
+
     .search-box {
       display: flex;
       background: var(--bg-main);
@@ -53,20 +74,25 @@
       border-radius: 10px;
       overflow: hidden;
       flex-grow: 1;
-      max-width: 320px;
+      max-width: 340px;
     }
+
     .search-box input {
       background: transparent;
       border: none;
-      color: #fff;
+      color: var(--text-main);
       padding: 9px 12px;
       outline: none;
       width: 100%;
       font-size: 14px;
     }
 
-    /* الحاوية والشبكة */
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 15px; }
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 15px;
+    }
 
     /* بانر الصورة المضافة */
     .showcase-banner {
@@ -77,6 +103,7 @@
       margin-bottom: 24px;
       text-align: center;
     }
+
     .showcase-banner img {
       width: 100%;
       max-width: 720px;
@@ -87,6 +114,7 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
+    /* عنوان القسم */
     .section-title {
       font-size: 19px;
       font-weight: 800;
@@ -94,11 +122,14 @@
       border-right: 4px solid var(--primary);
       padding-right: 12px;
     }
+
+    /* شبكة البطاقات */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 16px;
     }
+
     .game-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -106,36 +137,46 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.25s, border-color 0.25s;
     }
+
     .game-card:hover {
       transform: translateY(-4px);
       border-color: var(--primary);
     }
-  </style>
-</head>
-<body>
 
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">Black <span>WAD</span></a>
-      <div class="search-box">
-        <input type="search" placeholder="ابحث عن ملف أو شرح...">
-      </div>
-    </div>
-  </header>
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-  <main class="container">
-    <div class="showcase-banner">
-      <img src="https://i.postimg.cc/XNdw525S/Picsart-26-12-02-23-35-23-067.png" alt="Black WAD - مهرج للشروحات">
-    </div>
+    .card-badge {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
 
-    <h2 class="section-title">أحدث الإضافات والشروحات</h2>
-    <div class="games-grid">
-      <!-- أضف بطاقات المحتوى هنا -->
-    </div>
-  </main>
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
 
-</body>
-</html>
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
 
+    .card-footer {
+      padding: 0
+
+    
