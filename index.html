@@ -308,16 +308,7 @@
   <script>
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
-    const PORTAL_PASS = "112233"; // كلمة السر الجديدة (6 أرقام)
-
-    function openUploadPortal() {
-      const userPass = prompt("أدخل كلمة السر (6 أرقام) لفتح بوابة الرفع:");
-      if (userPass === PORTAL_PASS) {
-        window.open("https://drive.google.com");
-      } else if (userPass !== null) {
-        alert("كلمة السر غير صحيحة!");
-      }
-    }
+    const PORTAL_PASS = "112233";
 
     const gamesData = [
       {
@@ -416,8 +407,10 @@
       if (game.isUploadPortalCard) {
         modalBody.innerHTML = `
           <div style="text-align: center; padding: 20px;">
-            <p style="color: var(--text-muted); margin-bottom: 20px;">هذا القسم مخصص للإدارة فقط ومحمي بكلمة سر.</p>
-            <button class="social-btn" onclick="openUploadPlatform('${game.btnText}')">التحقق وفتح البوابة 🔒</button>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">هذا القسم مخصص للإدارة فقط ومحمي بكلمة مرور.</p>
+            <input type="password" id="portalPassInput" placeholder="أدخل كلمة السر (6 أرقام)" style="width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-main); color: #fff; text-align: center; font-size: 16px;">
+            <div id="portalPassMsg" style="color: #f87171; font-size: 13px; margin-bottom: 12px; min-height: 20px;"></div>
+            <button class="social-btn" onclick="checkPortalPassword()">التحقق والدخول 🔒</button>
           </div>
         `;
       } else if (game.isChannelsCard) {
@@ -459,8 +452,17 @@
       document.getElementById("gameModal").classList.add("active");
     }
 
-    window.openUploadPlatform = function() {
-      openUploadPortal();
+    window.checkPortalPassword = function() {
+      const input = document.getElementById("portalPassInput").value.trim();
+      const msg = document.getElementById("portalPassMsg");
+      if (input === PORTAL_PASS) {
+        msg.style.color = "#34d399";
+        msg.textContent = "تم التحقق، جاري فتح Google Drive...";
+        window.location.href = "https://drive.google.com";
+      } else {
+        msg.style.color = "#f87171";
+        msg.textContent = "كلمة المرور غير صحيحة!";
+      }
     };
 
     function closeModal() {
@@ -471,3 +473,4 @@
   </script>
 </body>
 </html>
+
