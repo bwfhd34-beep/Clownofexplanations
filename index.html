@@ -127,6 +127,99 @@
       padding: 6px;
       display: block;
     }
+
+    /* بانر القنوات المقسوم نصفين (إنستقرام + واتساب) */
+    .channels-split-banner {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: #0b0d10;
+    }
+    .channels-split-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+      z-index: 2;
+    }
+    .channels-split-banner.modal-banner {
+      height: 128px;
+      width: 164px;
+      border-radius: 14px;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .split-insta {
+      background: linear-gradient(135deg, #405de6, #9b2282 45%, #ee0052 75%, #ff9900);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      padding-top: 14px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    .split-wa {
+      background: linear-gradient(135deg, #064e3b, #059669 50%, #22c55e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      padding-top: 14px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    .split-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+    .welcome-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 13, 16, 0.92);
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+    .channels-split-banner.modal-banner .welcome-ribbon {
+      top: 6px;
+      font-size: 8.5px;
+      padding: 2px 7px;
+    }
+    .channels-split-banner.modal-banner .split-insta,
+    .channels-split-banner.modal-banner .split-wa {
+      padding-top: 16px;
+      gap: 3px;
+    }
+    .channels-split-banner.modal-banner .split-icon {
+      font-size: 18px;
+    }
+    .channels-split-banner.modal-banner .split-label {
+      font-size: 10px;
+    }
+
     .game-info { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .game-tag { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
     .game-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
@@ -277,7 +370,7 @@
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal()">✕</button>
       <div class="modal-header">
-        <img id="modalImg" class="modal-icon" src="" alt="">
+        <div id="modalMediaSlot"></div>
         <div>
           <span id="modalTag" class="game-tag"></span>
           <h2 id="modalTitle" style="font-size: 20px; font-weight: 900;"></h2>
@@ -375,8 +468,8 @@
       {
         title: "قنوات مهرج للشروحات",
         tag: "قنوات مهرج للشروحات",
-        desc: "تواصل وتابع جديد مهرج للشروحات عبر إنستقرام وواتساب.",
-        image: "https://via.placeholder.com/400x240/0b0d10/e50914?text=MOHARJ+CHANNELS",
+        desc: "أهلاً بكم في قنوات مهرج للشروحات — تواصل وتابع جديد مهرج للشروحات عبر إنستقرام وواتساب.",
+        image: "",
         btnText: "قنوات مهرج للشروحات",
         isChannelsCard: true,
         channels: [
@@ -386,6 +479,23 @@
       }
     ];
 
+    function buildChannelsBanner(isModal = false) {
+      const extraClass = isModal ? " modal-banner" : "";
+      return `
+        <div class="channels-split-banner${extraClass}">
+          <div class="welcome-ribbon">أهلاً بكم في قنوات مهرج للشروحات</div>
+          <div class="split-insta">
+            <span class="split-icon">📸</span>
+            <span class="split-label">إنستقرام</span>
+          </div>
+          <div class="split-wa">
+            <span class="split-icon">💬</span>
+            <span class="split-label">واتساب</span>
+          </div>
+        </div>
+      `;
+    }
+
     const grid = document.getElementById("gamesGrid");
 
     function renderGames(list) {
@@ -393,9 +503,13 @@
       list.forEach((game) => {
         const originalIndex = gamesData.indexOf(game);
         const buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
+        const mediaHtml = game.isChannelsCard
+          ? buildChannelsBanner(false)
+          : `<img class="game-thumb" src="${game.image}" alt="${game.title}">`;
+
         grid.innerHTML += `
           <div class="game-card">
-            <img class="game-thumb" src="${game.image}" alt="${game.title}">
+            ${mediaHtml}
             <div class="game-info">
               <div>
                 <div class="game-tag">${game.tag}</div>
@@ -417,7 +531,11 @@
 
     function openModal(index) {
       const game = gamesData[index];
-      document.getElementById("modalImg").src = game.image;
+      const modalMediaSlot = document.getElementById("modalMediaSlot");
+      modalMediaSlot.innerHTML = game.isChannelsCard
+        ? buildChannelsBanner(true)
+        : `<img id="modalImg" class="modal-icon" src="${game.image}" alt="${game.title}">`;
+
       document.getElementById("modalTag").innerText = game.tag;
       document.getElementById("modalTitle").innerText = game.title;
       document.getElementById("modalDesc").innerText = game.desc;
@@ -426,7 +544,7 @@
 
       if (game.isChannelsCard) {
         let buttonsHtml = `
-          <h3 style="font-size: 16px; color: var(--accent);">قنوات مهرج للشروحات</h3>
+          <h3 style="font-size: 16px; color: var(--accent);">أهلاً بكم في قنوات مهرج للشروحات</h3>
           <div class="social-btns">
         `;
         game.channels.forEach(ch => {
