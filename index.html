@@ -20,6 +20,27 @@
     body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
 
+    /* عداد الزوار في طرف الشاشة */
+    .visitor-badge {
+      position: fixed;
+      top: 50%;
+      left: 8px;
+      transform: translateY(-50%);
+      background: #151921;
+      border: 1px solid var(--primary);
+      color: #ffffff;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      writing-mode: vertical-rl;
+      z-index: 250;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    .visitor-badge span {
+      color: var(--accent);
+    }
+
     /* الهيدر */
     header {
       background: #11141b;
@@ -190,6 +211,8 @@
 </head>
 <body>
 
+  <div class="visitor-badge">الزوار: <span id="downloadVisitorCount">0</span></div>
+
   <header>
     <div class="nav-container">
       <div class="logo">🎮 <span>Black WAD</span> | مهرج للشروحات </div>
@@ -262,6 +285,21 @@
     ];
 
     const grid = document.getElementById("gamesGrid");
+    const visitorCountEl = document.getElementById("downloadVisitorCount");
+    const counterStorageKey = "moharj_download_visitors_count";
+
+    function syncVisitorDisplay(val) {
+      visitorCountEl.textContent = val;
+    }
+
+    const savedVisitors = Number(localStorage.getItem(counterStorageKey) || 0);
+    syncVisitorDisplay(savedVisitors);
+
+    function recordDownloadVisitor() {
+      const nextCount = Number(localStorage.getItem(counterStorageKey) || 0) + 1;
+      localStorage.setItem(counterStorageKey, nextCount);
+      syncVisitorDisplay(nextCount);
+    }
 
     function renderGames(list) {
       grid.innerHTML = "";
@@ -303,7 +341,7 @@
           <tr>
             <td><strong>${v.name}</strong></td>
             <td>${v.size}</td>
-            <td><a class="dl-btn" href="${v.link}" target="_blank">تحميل ⬇️</a></td>
+            <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
           </tr>
         `;
       });
@@ -319,3 +357,4 @@
   </script>
 </body>
 </html>
+
