@@ -3,29 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Black WAD - م/موقع مهرج للشروحات</title>
+  <title>Black WAD - مهرج للشروحات</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #09131f;
-      --bg-card: #101e2f;
-      --bg-modal: #14253a;
-      --primary: #38bdf8;
-      --accent: #7dd3fc;
-      --shine: #bae6fd;
-      --text-main: #f8fafc;
-      --text-muted: #9fb3c8;
-      --border: #234161;
+      --bg-main: #0b0d10;
+      --bg-card: #151921;
+      --bg-modal: #1a1f29;
+      --primary: #e50914;
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --border: #282e3a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.16), transparent 58%),
-        var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding-bottom: 70px;
-    }
+    body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; padding-bottom: 78px; }
     a { text-decoration: none; color: inherit; }
 
     /* عداد الزوار والتحميلات في أسفل منتصف الشاشة */
@@ -34,7 +27,7 @@
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(180deg, rgba(125, 211, 252, 0.24), rgba(16, 30, 47, 0.96));
+      background: #151921;
       border: 1.5px solid var(--primary);
       color: #ffffff;
       padding: 7px 18px;
@@ -43,18 +36,16 @@
       font-weight: 800;
       white-space: nowrap;
       z-index: 250;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
     }
     .visitor-badge span {
-      color: var(--shine);
+      color: var(--accent);
     }
 
     /* الهيدر */
     header {
-      background: linear-gradient(180deg, #162b44 0%, #0e1c2e 100%);
+      background: #11141b;
       border-bottom: 2px solid var(--primary);
-      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.14);
       padding: 14px 18px;
       position: sticky;
       top: 0;
@@ -76,17 +67,14 @@
       align-items: center;
       gap: 8px;
     }
-    .logo span {
-      color: var(--primary);
-    }
+    .logo span { color: var(--primary); }
     .tg-link {
-      background: linear-gradient(135deg, #7dd3fc, #38bdf8);
-      color: #081829;
-      padding: 6px 14px;
+      background: #0284c7;
+      color: #fff;
+      padding: 6px 12px;
       border-radius: 8px;
       font-size: 13px;
-      font-weight: 800;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      font-weight: 700;
     }
     .search-box {
       display: flex;
@@ -96,7 +84,6 @@
       overflow: hidden;
       flex-grow: 1;
       max-width: 320px;
-      box-shadow: inset 0 1px 4px rgba(125, 211, 252, 0.12);
     }
     .search-box input {
       background: transparent;
@@ -123,255 +110,39 @@
       gap: 16px;
     }
     .game-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(125, 211, 252, 0.1) 0%, var(--bg-card) 28%, var(--bg-card) 100%);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(186, 230, 253, 0.28);
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      transition: transform 0.25s, border-color 0.25s;
     }
-    .game-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.2);
-    }
-    .game-thumb {
-      width: 100%;
-      height: 185px;
-      object-fit: contain;
-      object-position: center;
-      background: #ffffff;
-      padding: 6px;
-      display: block;
-    }
-
-    /* بانر النسخة السعودية مع شخصية سيجا */
-    .ksa-mod-banner {
-      position: relative;
-      width: 100%;
-      height: 185px;
-      background:
-        radial-gradient(circle at 82% 25%, rgba(125, 211, 252, 0.28), transparent 55%),
-        radial-gradient(circle at 18% 80%, rgba(56, 189, 248, 0.2), transparent 50%),
-        linear-gradient(135deg, #0c1b2e 0%, #142c47 55%, #193859 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    .ksa-mod-banner.modal-banner {
-      height: 128px;
-      width: 176px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      border: 2px solid var(--primary);
-      border-bottom: 2px solid var(--primary);
-      flex-shrink: 0;
-    }
-    .ksa-cj-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: rgba(12, 27, 46, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.6);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      border-radius: 12px;
-      padding: 8px 10px;
-      min-width: 78px;
-    }
-    .ksa-cj-avatar {
-      font-size: 34px;
-      line-height: 1;
-    }
-    .ksa-cj-name {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--shine);
-      letter-spacing: 0.5px;
-    }
-    .ksa-mod-details {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 4px;
-      z-index: 2;
-    }
-    .ksa-badge {
-      background: linear-gradient(90deg, #7dd3fc, #38bdf8);
-      color: #081829;
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-    .ksa-main-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.25;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    }
-    .ksa-cars-line {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #e0f2fe;
-      background: rgba(9, 19, 31, 0.65);
-      padding: 3px 8px;
-      border-radius: 7px;
-      border-right: 3px solid var(--primary);
-    }
-    .ksa-mod-banner.modal-banner .ksa-cj-box {
-      padding: 5px 7px;
-      min-width: 54px;
-    }
-    .ksa-mod-banner.modal-banner .ksa-cj-avatar {
-      font-size: 24px;
-    }
-    .ksa-mod-banner.modal-banner .ksa-cj-name {
-      font-size: 9px;
-    }
-    .ksa-mod-banner.modal-banner .ksa-badge {
-      font-size: 8px;
-      padding: 1px 6px;
-    }
-    .ksa-mod-banner.modal-banner .ksa-main-title {
-      font-size: 11.5px;
-    }
-    .ksa-mod-banner.modal-banner .ksa-cars-line {
-      font-size: 8.5px;
-      padding: 2px 6px;
-    }
-
-    /* بانر القنوات المقسوم نصفين (إنستقرام + واتساب) */
-    .channels-split-banner {
-      position: relative;
-      width: 100%;
-      height: 185px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-      background: #09131f;
-    }
-    .channels-split-banner::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      transform: translateX(-50%);
-      background: rgba(186, 230, 253, 0.7);
-      z-index: 2;
-    }
-    .channels-split-banner.modal-banner {
-      height: 128px;
-      width: 164px;
-      border-radius: 14px;
-      border: 2px solid var(--primary);
-      flex-shrink: 0;
-    }
-    .split-insta {
-      background: linear-gradient(135deg, #405de6, #9b2282 45%, #ee0052 75%, #ff9900);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 13px;
-      padding-top: 14px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    }
-    .split-wa {
-      background: linear-gradient(135deg, #064e3b, #059669 50%, #22c55e);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 13px;
-      padding-top: 14px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    }
-    .split-icon {
-      font-size: 26px;
-      line-height: 1;
-    }
-    .welcome-ribbon {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(16, 30, 47, 0.92);
-      border: 1px solid var(--primary);
-      color: #ffffff;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 900;
-      white-space: nowrap;
-      z-index: 3;
-      box-shadow: 0 3px 10px rgba(56, 189, 248, 0.25);
-    }
-    .channels-split-banner.modal-banner .welcome-ribbon {
-      top: 6px;
-      font-size: 8.5px;
-      padding: 2px 7px;
-    }
-    .channels-split-banner.modal-banner .split-insta,
-    .channels-split-banner.modal-banner .split-wa {
-      padding-top: 16px;
-      gap: 3px;
-    }
-    .channels-split-banner.modal-banner .split-icon {
-      font-size: 18px;
-    }
-    .channels-split-banner.modal-banner .split-label {
-      font-size: 10px;
-    }
-
+    .game-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .game-thumb { width: 100%; height: 155px; object-fit: cover; background: #1e232d; }
     .game-info { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .game-tag { font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
+    .game-tag { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
     .game-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
     .game-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
     .btn-open {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 55%, #22a6e8 100%);
-      color: #071626;
-      border: 1px solid rgba(186, 230, 253, 0.75);
+      background: var(--primary);
+      color: #fff;
+      border: none;
       padding: 10px;
       border-radius: 9px;
-      font-weight: 900;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       width: 100%;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-open:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(125, 211, 252, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
+    .btn-open:hover { background: #c20711; }
 
     /* نافذة تفاصيل اللعبة والنسخ */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 12, 22, 0.82);
+      background: rgba(0, 0, 0, 0.82);
       z-index: 200;
       padding: 15px;
       overflow-y: auto;
@@ -380,11 +151,10 @@
     }
     .modal.active { display: flex; }
     .modal-content {
-      background: linear-gradient(180deg, rgba(125, 211, 252, 0.1), var(--bg-modal) 26%);
-      border: 1px solid var(--primary);
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(186, 230, 253, 0.35);
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
       padding: 20px;
       position: relative;
@@ -394,9 +164,9 @@
       position: absolute;
       top: 15px;
       left: 15px;
-      background: #1c3552;
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: #282e3a;
       color: #fff;
+      border: none;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -404,24 +174,12 @@
       cursor: pointer;
     }
     .modal-header { display: flex; gap: 15px; align-items: center; margin-bottom: 16px; padding-left: 35px; }
-    .modal-icon {
-      width: 86px;
-      height: 86px;
-      border-radius: 14px;
-      object-fit: contain;
-      object-position: center;
-      background: #ffffff;
-      padding: 4px;
-      border: 2px solid var(--primary);
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
-      flex-shrink: 0;
-    }
+    .modal-icon { width: 80px; height: 80px; border-radius: 14px; object-fit: cover; border: 2px solid var(--accent); }
     .versions-table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 14px;
       background: var(--bg-main);
-      border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
     }
@@ -431,20 +189,28 @@
       text-align: right;
       font-size: 13px;
     }
-    .versions-table th { background: #162b44; color: var(--shine); }
+    .versions-table th { background: #222834; color: var(--accent); }
     .dl-btn {
-      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
-      color: #071626;
-      border: 1px solid rgba(186, 230, 253, 0.7);
+      background: linear-gradient(45deg, #e50914, #ff3b30);
+      color: #fff;
       padding: 7px 14px;
       border-radius: 7px;
-      font-weight: 900;
+      font-weight: 700;
       display: inline-block;
       font-size: 13px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+    }
+    .dl-btn.b2-btn {
+      background: linear-gradient(45deg, #16a34a, #22c55e);
+      color: #052e16;
+      font-weight: 800;
+    }
+    .dl-btn.disabled-link {
+      opacity: 0.45;
+      pointer-events: none;
     }
 
-    /* أزرار قنوات مهرج للشروحات (أزرق سماوي لامع خفيف على النظر) */
+    /* أزرار قنوات مهرج للشروحات (أحمر مع أسود) */
     .social-btns {
       display: flex;
       flex-direction: column;
@@ -454,19 +220,18 @@
     .social-btn {
       display: block;
       text-align: center;
-      background: linear-gradient(180deg, rgba(125, 211, 252, 0.26) 0%, rgba(56, 189, 248, 0.16) 100%);
+      background: linear-gradient(45deg, #0b0d10, #e50914);
       color: #ffffff;
       border: 1px solid var(--primary);
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       padding: 12px 16px;
       border-radius: 10px;
       font-size: 15px;
       font-weight: 800;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, background 0.2s;
     }
     .social-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(125, 211, 252, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      background: linear-gradient(45deg, #e50914, #0b0d10);
     }
 
     footer {
@@ -501,11 +266,11 @@
   </div>
 
   <!-- نافذة عرض النسخ -->
-  <div class="modal" id="gameModal">
+  <div class="modal" id="gameModal" onclick="handleBackdropClick(event)">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal()">✕</button>
       <div class="modal-header">
-        <div id="modalMediaSlot"></div>
+        <img id="modalImg" class="modal-icon" src="" alt="">
         <div>
           <span id="modalTag" class="game-tag"></span>
           <h2 id="modalTitle" style="font-size: 20px; font-weight: 900;"></h2>
@@ -562,53 +327,68 @@
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
 
-    // رابط صورة بطاقة GTA San Andreas 6
-    const GTA6_IMAGE_URL = "https://i.postimg.cc/VkY3hfb9/1797179655106.png";
+    // دالة لتوليد صورة بطاقة نظيفة بدون الاعتماد على مواقع خارجية
+    function makeThumb(label, accentColor = "#e50914") {
+      const safeLabel = String(label).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+        <rect width="400" height="240" fill="#151921"/>
+        <rect x="14" y="14" width="372" height="212" rx="14" fill="none" stroke="${accentColor}" stroke-width="2" stroke-opacity="0.55"/>
+        <text x="200" y="114" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="24" font-weight="900">${safeLabel}</text>
+        <text x="200" y="148" text-anchor="middle" fill="${accentColor}" font-family="Cairo, Arial, sans-serif" font-size="13" font-weight="700">BLACK WAD • DIRECT</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
-    // رابط ملف APK لنسخة جراند 6
-    const GTA6_APK_LINK = "https://www.mediafire.com/file/tiwfiefn3bobn8g/GTA6_2.10.apk/file";
-
-    // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
+    // ضع روابط Backblaze B2 المباشرة في b2Url لأي ملف كبير، أو ضع الرابط مباشرة في link
     const gamesData = [
       {
         title: "GTA San Andreas النسخة السعودية",
         tag: "أكشن • عالم مفتوح • MOD • v2.10",
         desc: "نسخة معدلة بالكامل للأندرويد (API 24+) تشمل سيارات شاص وهايلوكس وكامري، جرافيك محسن، ومتوافقة مع أندرويد 11 إلى 16.",
-        image: "",
-        isKsaModCard: true,
+        image: makeThumb("GTA SA KSA", "#e50914"),
         versions: [
-          { name: "مشغل نسخة مهرج", size: "", link: "https://www.mediafire.com/file/qoyucsyaop7pl3l/%25D9%2585%25D8%25B4%25D8%25BA%25D9%2584_%25D9%2586%25D8%25B3%25D8%25AE%25D8%25A9_%25D9%2585%25D9%2587%25D8%25B1%25D8%25AC.7z/file" },
-          { name: "ملفات نسخة مهرج", size: "3.31GB", link: "https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file" }
+          {
+            name: "مشغل نسخة مهرج",
+            size: "",
+            b2Url: "",
+            link: "https://www.mediafire.com/file/qoyucsyaop7pl3l/%25D9%2585%25D8%25B4%25D8%25BA%25D9%2584_%25D9%2586%25D8%25B3%25D8%25AE%25D8%25A9_%25D9%2585%25D9%2587%25D8%25B1%25D8%25AC.7z/file"
+          },
+          {
+            name: "ملفات نسخة مهرج",
+            size: "3.31GB",
+            b2Url: "",
+            link: "https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
+          }
         ]
       },
       {
         title: "Tenchu: Shadow Assassins",
         tag: "تسلل • محاكي PSP • نسخة معدلة",
         desc: "لعبة النينجا الشهيرة جاهزة للتشغيل على الأندرويد مع ملفات حفظ وتعديلات الأداء.",
-        image: "https://via.placeholder.com/400x240/101e2f/7dd3fc?text=TENCHU+MOD",
+        image: makeThumb("TENCHU MOD", "#f59e0b"),
         versions: [
-          { name: "النسخة الأصلية المضغوطة (ISO)", size: "720 MB", link: "https://mediafire.com" },
-          { name: "نسخة معدل الإطارات العالي (60FPS)", size: "735 MB", link: "https://mediafire.com" }
+          { name: "النسخة الأصلية المضغوطة (ISO)", size: "720 MB", b2Url: "", link: "" },
+          { name: "نسخة معدل الإطارات العالي (60FPS)", size: "735 MB", b2Url: "", link: "" }
         ]
       },
       {
         title: "GTA San Andreas 6 — واقعية وسيارات وجرافيك عالي",
         tag: "واقعية • سيارات • جرافيك عالي • GTA 6",
         desc: "تنزيل نسخة جراند سان أندرس 6 بتفاصيل واقعية وسيارات معدلة وجرافيك عالي الجودة عبر تقسيم الملفات مع ملف الـ APK.",
-        image: GTA6_IMAGE_URL,
+        image: makeThumb("GTA SA 6", "#e50914"),
         versions: [
-          { name: "الملف الأول", size: "", link: "https://mediafire.com" },
-          { name: "الملف الثاني", size: "", link: "https://mediafire.com" },
-          { name: "الملف الثالث", size: "", link: "https://mediafire.com" },
-          { name: "الملف الرابع", size: "", link: "https://mediafire.com" },
-          { name: "ملف APK", size: "", link: GTA6_APK_LINK }
+          { name: "الملف الأول (4GB+)", size: "4.0+ GB", b2Url: "", link: "" },
+          { name: "الملف الثاني", size: "", b2Url: "", link: "" },
+          { name: "الملف الثالث", size: "", b2Url: "", link: "" },
+          { name: "الملف الرابع", size: "", b2Url: "", link: "" },
+          { name: "ملف APK", size: "", b2Url: "", link: "" }
         ]
       },
       {
         title: "قنوات مهرج للشروحات",
         tag: "قنوات مهرج للشروحات",
-        desc: "أهلاً بكم في قنوات مهرج للشروحات — تواصل وتابع جديد مهرج للشروحات عبر إنستقرام وواتساب.",
-        image: "",
+        desc: "تواصل وتابع جديد مهرج للشروحات عبر إنستقرام وواتساب.",
+        image: makeThumb("MOHARJ CHANNELS", "#e50914"),
         btnText: "قنوات مهرج للشروحات",
         isChannelsCard: true,
         channels: [
@@ -618,40 +398,6 @@
       }
     ];
 
-    function buildKsaModBanner(isModal = false) {
-      const extraClass = isModal ? " modal-banner" : "";
-      return `
-        <div class="ksa-mod-banner${extraClass}">
-          <div class="ksa-mod-details">
-            <span class="ksa-badge">المود السعودي • v2.10</span>
-            <div class="ksa-main-title">GTA SA النسخة السعودية</div>
-            <div class="ksa-cars-line">🚙 شاص • هايلوكس • كامري</div>
-          </div>
-          <div class="ksa-cj-box">
-            <span class="ksa-cj-avatar">🕶️</span>
-            <span class="ksa-cj-name">سيجا CJ</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function buildChannelsBanner(isModal = false) {
-      const extraClass = isModal ? " modal-banner" : "";
-      return `
-        <div class="channels-split-banner${extraClass}">
-          <div class="welcome-ribbon">أهلاً بكم في قنوات مهرج للشروحات</div>
-          <div class="split-insta">
-            <span class="split-icon">📸</span>
-            <span class="split-label">إنستقرام</span>
-          </div>
-          <div class="split-wa">
-            <span class="split-icon">💬</span>
-            <span class="split-label">واتساب</span>
-          </div>
-        </div>
-      `;
-    }
-
     const grid = document.getElementById("gamesGrid");
 
     function renderGames(list) {
@@ -659,16 +405,9 @@
       list.forEach((game) => {
         const originalIndex = gamesData.indexOf(game);
         const buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
-        let mediaHtml = `<img class="game-thumb" src="${game.image}" alt="${game.title}">`;
-        if (game.isKsaModCard) {
-          mediaHtml = buildKsaModBanner(false);
-        } else if (game.isChannelsCard) {
-          mediaHtml = buildChannelsBanner(false);
-        }
-
         grid.innerHTML += `
           <div class="game-card">
-            ${mediaHtml}
+            <img class="game-thumb" src="${game.image}" alt="${game.title}">
             <div class="game-info">
               <div>
                 <div class="game-tag">${game.tag}</div>
@@ -683,22 +422,24 @@
     }
 
     function filterGames() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = gamesData.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = gamesData.filter(g =>
+        g.title.toLowerCase().includes(q) ||
+        g.tag.toLowerCase().includes(q) ||
+        g.desc.toLowerCase().includes(q)
+      );
       renderGames(filtered);
+    }
+
+    function getBestDownloadUrl(version) {
+      const b2 = (version.b2Url || "").trim();
+      const fallback = (version.link || "").trim();
+      return b2 || fallback;
     }
 
     function openModal(index) {
       const game = gamesData[index];
-      const modalMediaSlot = document.getElementById("modalMediaSlot");
-      if (game.isKsaModCard) {
-        modalMediaSlot.innerHTML = buildKsaModBanner(true);
-      } else if (game.isChannelsCard) {
-        modalMediaSlot.innerHTML = buildChannelsBanner(true);
-      } else {
-        modalMediaSlot.innerHTML = `<img id="modalImg" class="modal-icon" src="${game.image}" alt="${game.title}">`;
-      }
-
+      document.getElementById("modalImg").src = game.image;
       document.getElementById("modalTag").innerText = game.tag;
       document.getElementById("modalTitle").innerText = game.title;
       document.getElementById("modalDesc").innerText = game.desc;
@@ -707,7 +448,7 @@
 
       if (game.isChannelsCard) {
         let buttonsHtml = `
-          <h3 style="font-size: 16px; color: var(--accent);">أهلاً بكم في قنوات مهرج للشروحات</h3>
+          <h3 style="font-size: 16px; color: var(--accent);">قنوات مهرج للشروحات</h3>
           <div class="social-btns">
         `;
         game.channels.forEach(ch => {
@@ -718,11 +459,28 @@
       } else {
         let rowsHtml = "";
         game.versions.forEach(v => {
+          const finalUrl = getBestDownloadUrl(v);
+          const isB2 = Boolean((v.b2Url || "").trim());
+          const btnClass = finalUrl
+            ? (isB2 ? "dl-btn b2-btn" : "dl-btn")
+            : "dl-btn disabled-link";
+          const label = !finalUrl
+            ? "قريباً"
+            : (isB2 ? "تحميل مباشر (B2) ⬇️" : "تحميل ⬇️");
+
           rowsHtml += `
             <tr>
               <td><strong>${v.name}</strong></td>
-              <td>${v.size}</td>
-              <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
+              <td>${v.size || "-"}</td>
+              <td>
+                <a
+                  class="${btnClass}"
+                  href="${finalUrl || "#"}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ${finalUrl ? 'onclick="recordDownloadVisitor()"' : 'aria-disabled="true"'}
+                >${label}</a>
+              </td>
             </tr>
           `;
         });
@@ -747,6 +505,18 @@
     function closeModal() {
       document.getElementById("gameModal").classList.remove("active");
     }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "gameModal") {
+        closeModal();
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
 
     renderGames(gamesData);
   </script>
