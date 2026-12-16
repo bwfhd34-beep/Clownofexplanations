@@ -650,3 +650,68 @@
       const filtered = gamesData.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
       renderGames(filtered);
     }
+
+    function openModal(index) {
+      const game = gamesData[index];
+      const modalMediaSlot = document.getElementById("modalMediaSlot");
+      if (game.isKsaModCard) {
+        modalMediaSlot.innerHTML = buildKsaModBanner(true);
+      } else if (game.isChannelsCard) {
+        modalMediaSlot.innerHTML = buildChannelsBanner(true);
+      } else {
+        modalMediaSlot.innerHTML = `<img id="modalImg" class="modal-icon" src="${game.image}" alt="${game.title}">`;
+      }
+
+      document.getElementById("modalTag").innerText = game.tag;
+      document.getElementById("modalTitle").innerText = game.title;
+      document.getElementById("modalDesc").innerText = game.desc;
+
+      const modalBody = document.getElementById("modalContentBody");
+
+      if (game.isChannelsCard) {
+        let buttonsHtml = `
+          <h3 style="font-size: 16px; color: var(--accent);">أهلاً بكم في قنوات مهرج للشروحات</h3>
+          <div class="social-btns">
+        `;
+        game.channels.forEach(ch => {
+          buttonsHtml += `<a class="social-btn" href="${ch.url}" target="_blank" rel="noopener noreferrer">${ch.name}</a>`;
+        });
+        buttonsHtml += `</div>`;
+        modalBody.innerHTML = buttonsHtml;
+      } else {
+        let rowsHtml = "";
+        game.versions.forEach(v => {
+          rowsHtml += `
+            <tr>
+              <td><strong>${v.name}</strong></td>
+              <td>${v.size}</td>
+              <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
+            </tr>
+          `;
+        });
+        modalBody.innerHTML = `
+          <h3 style="font-size: 16px; color: var(--accent);">⬇️ جميع النسخ والإصدارات المتاحة:</h3>
+          <table class="versions-table">
+            <thead>
+              <tr>
+                <th>النسخة / التعديل</th>
+                <th>الحجم</th>
+                <th>التحميل</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("gameModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("gameModal").classList.remove("active");
+    }
+
+    renderGames(gamesData);
+  </script>
+</body>
+</html>
