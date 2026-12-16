@@ -1,319 +1,187 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مهرج للشروحات</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black WAD - م/موقع مهرج للشروحات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+    :root {
+      --bg-main: #0b0d10;
+      --bg-card: #151921;
+      --bg-modal: #1a1f29;
+      --primary: #e50914;
+      --accent: #f59e0b;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --border: #282e3a;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
 
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #1b1116 0%, #0b0d12 65%);
-      color: #f9fafb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 72px 18px 32px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
+    /* عداد الزوار أعلى اليمين */
     .top-counter {
       position: fixed;
       top: 14px;
       right: 14px;
       background: #171b26;
-      border: 1px solid #ef4444;
+      border: 1px solid var(--primary);
       color: #fecaca;
-      padding: 7px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 13px;
       font-weight: 800;
-      z-index: 30;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      z-index: 300;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
+    /* زر التليجرام على اليسار */
     .left-telegram {
       position: fixed;
       top: 50%;
-      left: 12px;
+      left: 8px;
       transform: translateY(-50%);
       background: #0284c7;
       color: #ffffff;
-      text-decoration: none;
-      padding: 12px 9px;
-      border-radius: 14px;
-      font-size: 0.82rem;
+      padding: 12px 7px;
+      border-radius: 12px;
+      font-size: 12px;
       font-weight: 800;
       writing-mode: vertical-rl;
-      z-index: 30;
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 300;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.45);
+      transition: transform 0.2s, background 0.2s;
     }
-
     .left-telegram:hover {
       background: #0369a1;
-      transform: translateY(-50%) scale(1.04);
+      transform: translateY(-50%) scale(1.05);
     }
 
-    .wrapper {
-      width: 100%;
-      max-width: 720px;
-      background: rgba(20, 24, 34, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 22px;
-      padding: 26px 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    /* الهيدر */
+    header {
+      background: #11141b;
+      border-bottom: 2px solid var(--primary);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-
-    .brand-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .brand-badge {
-      display: inline-block;
-      background: rgba(220, 38, 38, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #f87171;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .brand-title {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-sub {
-      margin-top: 6px;
-      font-size: 0.88rem;
-      color: #9ca3af;
-    }
-
-    .dual-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .box-card {
-      background: #0f131c;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 18px 14px;
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-right: 95px;
     }
-
-    .box-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-
-    .box-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fbbf24;
-      margin-bottom: 6px;
-    }
-
-    .box-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .box-desc {
-      font-size: 0.82rem;
-      color: #9ca3af;
-      line-height: 1.45;
-    }
-
-    .action-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .btn-red {
-      background: #dc2626;
-      color: #ffffff;
-    }
-
-    .btn-red:hover {
-      background: #b91c1c;
-    }
-
-    .btn-gold {
-      background: #d97706;
-      color: #ffffff;
-    }
-
-    .btn-gold:hover {
-      background: #b45309;
-    }
-
-    .sub-panel {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.14);
-    }
-
-    .sub-panel.open {
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 8px;
     }
-
-    .sub-link {
-      display: block;
-      text-decoration: none;
-      text-align: center;
-      padding: 9px 10px;
+    .logo span { color: var(--primary); }
+    .search-box {
+      display: flex;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.84rem;
+      overflow: hidden;
+      flex-grow: 1;
+      max-width: 320px;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 9px 12px;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    /* الحاوية والشبكة */
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 15px; }
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      border-right: 4px solid var(--primary);
+      padding-right: 12px;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .game-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .game-thumb { width: 100%; height: 155px; object-fit: cover; background: #1e232d; }
+    .game-info { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .game-tag { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .game-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .game-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .btn-open {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 9px;
       font-weight: 700;
-      background: #1a2030;
-      color: #f3f4f6;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
     }
+    .btn-open:hover { background: #c20711; }
 
-    .sub-link:hover {
-      background: #242c42;
+    /* نافذة تفاصيل اللعبة والنسخ */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 200;
+      padding: 15px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
     }
-
-    @media (max-width: 520px) {
-      .dual-grid {
-        grid-template-columns: 1fr;
-      }
-      .brand-title {
-        font-size: 1.4rem;
-      }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      margin: auto;
     }
-  </style>
-</head>
-<body>
-  <div class="top-counter">الزوار: <span id="visitor-count">1</span></div>
-
-  <a
-    class="left-telegram"
-    href="https://t.me/+IPqKzT6xsoE3YWM0"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    تليجرام
-  </a>
-
-  <div class="wrapper">
-    <div class="brand-header">
-      <div class="brand-badge">القائمة الرئيسية</div>
-      <h1 class="brand-title">مهرج للشروحات</h1>
-      <p class="brand-sub">اختر القسم المناسب للنسخة أو الملفات الأخيرة</p>
-    </div>
-
-    <div class="dual-grid">
-      <div class="box-card">
-        <div>
-          <div class="box-tag">القائمة الأولى</div>
-          <div class="box-title">النسخة والنسخة المعدلة</div>
-          <p class="box-desc">ادخل لفتح النسخة أو النسخة المعدلة وملفات التحديث.</p>
-        </div>
-
-        <div>
-          <button type="button" class="action-btn btn-red" onclick="toggleVersions()">
-            دخول القائمة الأولى
-          </button>
-
-          <div id="versions-panel" class="sub-panel">
-            <a
-              class="sub-link"
-              href="https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              النسخة الأساسية
-            </a>
-            <a
-              class="sub-link"
-              href="https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              النسخة المعدلة
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="box-card">
-        <div>
-          <div class="box-tag">الملفات الأخيرة</div>
-          <div class="box-title">ملفات نسخه مهرج</div>
-          <p class="box-desc">تحميل أحدث حزمة ملفات مباشرة عبر MediaFire.</p>
-        </div>
-
-        <a
-          class="action-btn btn-gold"
-          href="https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          تحميل ملفات نسخه مهرج
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function toggleVersions() {
-      const panel = document.getElementById("versions-panel");
-      panel.classList.toggle("open");
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #282e3a;
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
     }
+    .modal-header {
 
-    const countEl = document.getElementById("visitor-count");
-    const namespace = "moharj-shorouhat-files";
-    const key = "main-page-visits";
-
-    const localVisits = Number(localStorage.getItem("moharj_local_visits") || 0) + 1;
-    localStorage.setItem("moharj_local_visits", localVisits);
-    countEl.textContent = localVisits;
-
-    fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.count === "number") {
-          countEl.textContent = data.count;
-        }
-      })
-      .catch(() => {
-        countEl.textContent = localVisits;
-      });
-  </script>
-</body>
-</html>
-
+    
