@@ -199,162 +199,21 @@
       font-size: 13px;
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      margin-top: 40px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 13px;
+    /* أزرار قنوات مهرج للشروحات داخل النافذة */
+    .channel-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
     }
-  </style>
-</head>
-<body>
-
-  <div class="visitor-badge">الزوار: <span id="downloadVisitorCount">0</span></div>
-
-  <header>
-    <div class="nav-container">
-      <div class="logo">🎮 <span>Black WAD</span> | مهرج للشروحات </div>
-      <a class="tg-link" href="https://t.me/+IPqKzT6xsoE3YWM0" target="_blank" rel="noopener noreferrer">تليجرام</a>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو نسخة..." onkeyup="filterGames()">
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <div class="section-title">🔥 مهرج للشروحات🤡 </div>
-    <div class="games-grid" id="gamesGrid"></div>
-  </div>
-
-  <!-- نافذة عرض النسخ -->
-  <div class="modal" id="gameModal">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal()">✕</button>
-      <div class="modal-header">
-        <img id="modalImg" class="modal-icon" src="" alt="">
-        <div>
-          <span id="modalTag" class="game-tag"></span>
-          <h2 id="modalTitle" style="font-size: 20px; font-weight: 900;"></h2>
-        </div>
-      </div>
-      <p id="modalDesc" style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;"></p>
-      <h3 style="font-size: 16px; color: var(--accent);">⬇️ جميع النسخ والإصدارات المتاحة:</h3>
-      <table class="versions-table">
-        <thead>
-          <tr>
-            <th>النسخة / التعديل</th>
-            <th>الحجم</th>
-            <th>التحميل</th>
-          </tr>
-        </thead>
-        <tbody id="versionsBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <footer>
-    جميع الحقوق محفوظة © 2026 - <strong>Black WAD Studios</strong>
-  </footer>
-
-  <script>
-    // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
-    const gamesData = [
-      {
-        title: "GTA San Andreas النسخة السعودية",
-        tag: "أكشن • عالم مفتوح • MOD • v2.10",
-        desc: "نسخة معدلة بالكامل للأندرويد (API 24+) تشمل سيارات شاص وهايلوكس وكامري، جرافيك محسن، ومتوافقة مع أندرويد 11 إلى 16.",
-        image: "https://via.placeholder.com/400x240/151921/e50914?text=GTA+SA+KSA",
-        versions: [
-          { name: "تحميل نسخة GTA 6", size: "36.40 MB", link: "https://www.mediafire.com/file/tiwfiefn3bobn8g/GTA6_2.10.apk/file" },
-          { name: "ملفات نسخة مهرج", size: "3.31GB", link: "https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file" },
-          { name: "ملف APK فقط (تحديث الحماية)", size: "45 MB", link: "https://mediafire.com" }
-        ]
-      },
-      {
-        title: "Tenchu: Shadow Assassins",
-        tag: "تسلل • محاكي PSP • نسخة معدلة",
-        desc: "لعبة النينجا الشهيرة جاهزة للتشغيل على الأندرويد مع ملفات حفظ وتعديلات الأداء.",
-        image: "https://via.placeholder.com/400x240/151921/f59e0b?text=TENCHU+MOD",
-        versions: [
-          { name: "النسخة الأصلية المضغوطة (ISO)", size: "720 MB", link: "https://mediafire.com" },
-          { name: "نسخة معدل الإطارات العالي (60FPS)", size: "735 MB", link: "https://mediafire.com" }
-        ]
-      }
-    ];
-
-    const grid = document.getElementById("gamesGrid");
-    const visitorCountEl = document.getElementById("downloadVisitorCount");
-    const counterStorageKey = "moharj_download_visitors_count";
-
-    function syncVisitorDisplay(val) {
-      visitorCountEl.textContent = val;
-    }
-
-    const savedVisitors = Number(localStorage.getItem(counterStorageKey) || 0);
-    syncVisitorDisplay(savedVisitors);
-
-    function recordDownloadVisitor() {
-      const nextCount = Number(localStorage.getItem(counterStorageKey) || 0) + 1;
-      localStorage.setItem(counterStorageKey, nextCount);
-      syncVisitorDisplay(nextCount);
-    }
-
-    function renderGames(list) {
-      grid.innerHTML = "";
-      list.forEach((game) => {
-        const originalIndex = gamesData.indexOf(game);
-        grid.innerHTML += `
-          <div class="game-card">
-            <img class="game-thumb" src="${game.image}" alt="${game.title}">
-            <div class="game-info">
-              <div>
-                <div class="game-tag">${game.tag}</div>
-                <div class="game-title">${game.title}</div>
-                <div class="game-desc">${game.desc}</div>
-              </div>
-              <button class="btn-open" onclick="openModal(${originalIndex})">عرض النسخ والتحميل ⬇️</button>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function filterGames() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = gamesData.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
-      renderGames(filtered);
-    }
-
-    function openModal(index) {
-      const game = gamesData[index];
-      document.getElementById("modalImg").src = game.image;
-      document.getElementById("modalTag").innerText = game.tag;
-      document.getElementById("modalTitle").innerText = game.title;
-      document.getElementById("modalDesc").innerText = game.desc;
-
-      const tbody = document.getElementById("versionsBody");
-      tbody.innerHTML = "";
-      game.versions.forEach(v => {
-        tbody.innerHTML += `
-          <tr>
-            <td><strong>${v.name}</strong></td>
-            <td>${v.size}</td>
-            <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
-          </tr>
-        `;
-      });
-
-      document.getElementById("gameModal").classList.add("active");
-    }
-
-    function closeModal() {
-      document.getElementById("gameModal").classList.remove("active");
-    }
-
-    renderGames(gamesData);
-  </script>
-</body>
-</html>
-
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, opacity 0.
