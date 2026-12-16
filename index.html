@@ -245,7 +245,7 @@
         image: "https://via.placeholder.com/400x240/151921/e50914?text=GTA+SA+KSA",
         versions: [
           { name: "تحميل نسخة GTA 6", size: "36.40 MB", link: "https://www.mediafire.com/file/tiwfiefn3bobn8g/GTA6_2.10.apk/file" },
-          { name: "ملفات نسخة مهرج", size: "7z", link: "https://www.mediafire.com/file/omoec6nfo3orvp1/%25D9%2585%25D9%2584%25D9%2581%25D8%25A7%25D8%25AA_%25D9%2586%25D8%25B3%25D8%25AE%25D9%2587_%25D9%2585%25D9%2587%25D8%25B1%25D8%25AC_%25D8%25A7%25D9%2584%25D9%2584%25D8%25B4%25D8%25B1%25D9%2588%25D8%25AD%25D8%25A7%25D8%25AA_%25F0%259F%25A4%25A1.7z/file" },
+          { name: "ملفات نسخة مهرج", size: "3.31GB", link: "https://www.mediafire.com/file/omoec6nfo3orvp1/%25D9%2585%25D9%2584%25D9%2581%25D8%25A7%25D8%25AA_%25D9%2586%25D8%25B3%25D8%25AE%25D8%25A9_%25D9%2585%25D9%2587%25D8%25B1%25D8%25AC_%25D8%25A7%25D9%2584%25D9%2584%25D8%25B4%25D8%25B1%25D9%2588%25D8%25AD%25D8%25A7%25D8%25AA_%25F0%259F%25A4%25A1.7z/file" },
           { name: "ملف APK فقط (تحديث الحماية)", size: "45 MB", link: "https://mediafire.com" }
         ]
       },
@@ -269,54 +269,5 @@
         const originalIndex = gamesData.indexOf(game);
         grid.innerHTML += `
           <div class="game-card">
-            <img class="game-thumb" src="${game.image}" alt="${game.title}">
-            <div class="game-info">
-              <div>
-                <div class="game-tag">${game.tag}</div>
-                <div class="game-title">${game.title}</div>
-                <div class="game-desc">${game.desc}</div>
-              </div>
-              <button class="btn-open" onclick="openModal(${originalIndex})">عرض النسخ والتحميل ⬇️</button>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function filterGames() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = gamesData.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
-      renderGames(filtered);
-    }
-
-    function openModal(index) {
-      const game = gamesData[index];
-      document.getElementById("modalImg").src = game.image;
-      document.getElementById("modalTag").innerText = game.tag;
-      document.getElementById("modalTitle").innerText = game.title;
-      document.getElementById("modalDesc").innerText = game.desc;
-
-      const tbody = document.getElementById("versionsBody");
-      tbody.innerHTML = "";
-      game.versions.forEach(v => {
-        tbody.innerHTML += `
-          <tr>
-            <td><strong>${v.name}</strong></td>
-            <td>${v.size}</td>
-            <td><a class="dl-btn" href="${v.link}" target="_blank">تحميل ⬇️</a></td>
-          </tr>
-        `;
-      });
-
-      document.getElementById("gameModal").classList.add("active");
-    }
-
-    function closeModal() {
-      document.getElementById("gameModal").classList.remove("active");
-    }
-
-    renderGames(gamesData);
-  </script>
-</body>
-</html>
+            <img
 
