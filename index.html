@@ -20,28 +20,6 @@
     body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
 
-    /* زر قناة التليجرام على اليسار */
-    .telegram-float {
-      position: fixed;
-      top: 52%;
-      left: 10px;
-      transform: translateY(-50%);
-      background: #0284c7;
-      color: #ffffff;
-      padding: 12px 9px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      writing-mode: vertical-rl;
-      z-index: 250;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.45);
-      transition: transform 0.2s, background 0.2s;
-    }
-    .telegram-float:hover {
-      background: #0369a1;
-      transform: translateY(-50%) scale(1.05);
-    }
-
     /* الهيدر */
     header {
       background: #11141b;
@@ -68,6 +46,14 @@
       gap: 8px;
     }
     .logo span { color: var(--primary); }
+    .tg-link {
+      background: #0284c7;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
     .search-box {
       display: flex;
       background: var(--bg-main);
@@ -204,18 +190,10 @@
 </head>
 <body>
 
-  <a
-    class="telegram-float"
-    href="https://t.me/+IPqKzT6xsoE3YWM0"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    قناة التليجرام
-  </a>
-
   <header>
     <div class="nav-container">
       <div class="logo">🎮 <span>Black WAD</span> | مهرج للشروحات </div>
+      <a class="tg-link" href="https://t.me/+IPqKzT6xsoE3YWM0" target="_blank" rel="noopener noreferrer">تليجرام</a>
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو نسخة..." onkeyup="filterGames()">
       </div>
@@ -267,6 +245,78 @@
         image: "https://via.placeholder.com/400x240/151921/e50914?text=GTA+SA+KSA",
         versions: [
           { name: "تحميل نسخة GTA 6", size: "36.40 MB", link: "https://www.mediafire.com/file/tiwfiefn3bobn8g/GTA6_2.10.apk/file" },
-          { name: "
+          { name: "النسخة المخففة للأجهزة الضعيفة", size: "650 MB", link: "https://mediafire.com" },
+          { name: "ملف APK فقط (تحديث الحماية)", size: "45 MB", link: "https://mediafire.com" }
+        ]
+      },
+      {
+        title: "Tenchu: Shadow Assassins",
+        tag: "تسلل • محاكي PSP • نسخة معدلة",
+        desc: "لعبة النينجا الشهيرة جاهزة للتشغيل على الأندرويد مع ملفات حفظ وتعديلات الأداء.",
+        image: "https://via.placeholder.com/400x240/151921/f59e0b?text=TENCHU+MOD",
+        versions: [
+          { name: "النسخة الأصلية المضغوطة (ISO)", size: "720 MB", link: "https://mediafire.com" },
+          { name: "نسخة معدل الإطارات العالي (60FPS)", size: "735 MB", link: "https://mediafire.com" }
+        ]
+      }
+    ];
 
-           
+    const grid = document.getElementById("gamesGrid");
+
+    function renderGames(list) {
+      grid.innerHTML = "";
+      list.forEach((game) => {
+        const originalIndex = gamesData.indexOf(game);
+        grid.innerHTML += `
+          <div class="game-card">
+            <img class="game-thumb" src="${game.image}" alt="${game.title}">
+            <div class="game-info">
+              <div>
+                <div class="game-tag">${game.tag}</div>
+                <div class="game-title">${game.title}</div>
+                <div class="game-desc">${game.desc}</div>
+              </div>
+              <button class="btn-open" onclick="openModal(${originalIndex})">عرض النسخ والتحميل ⬇️</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterGames() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = gamesData.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
+      renderGames(filtered);
+    }
+
+    function openModal(index) {
+      const game = gamesData[index];
+      document.getElementById("modalImg").src = game.image;
+      document.getElementById("modalTag").innerText = game.tag;
+      document.getElementById("modalTitle").innerText = game.title;
+      document.getElementById("modalDesc").innerText = game.desc;
+
+      const tbody = document.getElementById("versionsBody");
+      tbody.innerHTML = "";
+      game.versions.forEach(v => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${v.name}</strong></td>
+            <td>${v.size}</td>
+            <td><a class="dl-btn" href="${v.link}" target="_blank">تحميل ⬇️</a></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("gameModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("gameModal").classList.remove("active");
+    }
+
+    renderGames(gamesData);
+  </script>
+</body>
+</html>
+
