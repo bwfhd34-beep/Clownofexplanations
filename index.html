@@ -308,9 +308,15 @@
   <script>
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
+    const PORTAL_PASS = "112233"; // كلمة السر الجديدة (6 أرقام)
 
-    function openUploadPlatform(url) {
-      window.open(url, '_blank');
+    function openUploadPortal() {
+      const userPass = prompt("أدخل كلمة السر (6 أرقام) لفتح بوابة الرفع:");
+      if (userPass === PORTAL_PASS) {
+        window.open("https://drive.google.com");
+      } else if (userPass !== null) {
+        alert("كلمة السر غير صحيحة!");
+      }
     }
 
     const gamesData = [
@@ -349,15 +355,11 @@
       },
       {
         title: "بوابة رفع الملفات (لوحة التحكم)",
-        tag: "رفع الملفات السحابي • Google Drive & MEGA",
-        desc: "بطاقة مستقلة لفتح خيارات رفع الملفات والانتقال إلى Google Drive أو MEGA لجلب روابط التحميل المباشرة.",
-        image: "https://via.placeholder.com/400x240/0b0d10/f59e0b?text=UPLOAD+PORTAL",
-        btnText: "خيارات رفع الملفات 📂",
-        isUploadPortalCard: true,
-        uploadOptions: [
-          { name: "☁️ الرفع عبر Google Drive", url: "https://drive.google.com" },
-          { name: "☁️ الرفع عبر MEGA", url: "https://mega.nz" }
-        ]
+        tag: "رفع الملفات السحابي • محمية بكلمة سر",
+        desc: "بطاقة مستقلة لفتح خيارات رفع الملفات، محمية بكلمة سر لضمان عدم وصول الزوار لروابط الرفع.",
+        image: "https://via.placeholder.com/400x240/0b0d10/f59e0b?text=PROTECTED+PORTAL",
+        btnText: "فتح بوابة الرفع 🔒",
+        isUploadPortalCard: true
       },
       {
         title: "قنوات مهرج للشروحات",
@@ -412,15 +414,12 @@
       const modalBody = document.getElementById("modalContentBody");
 
       if (game.isUploadPortalCard) {
-        let buttonsHtml = `
-          <h3 style="font-size: 16px; color: var(--accent);">اختر منصة الرفع:</h3>
-          <div class="social-btns">
+        modalBody.innerHTML = `
+          <div style="text-align: center; padding: 20px;">
+            <p style="color: var(--text-muted); margin-bottom: 20px;">هذا القسم مخصص للإدارة فقط ومحمي بكلمة سر.</p>
+            <button class="social-btn" onclick="openUploadPlatform('${game.btnText}')">التحقق وفتح البوابة 🔒</button>
+          </div>
         `;
-        game.uploadOptions.forEach(opt => {
-          buttonsHtml += `<button class="social-btn" onclick="openUploadPlatform('${opt.url}')">${opt.name}</button>`;
-        });
-        buttonsHtml += `</div>`;
-        modalBody.innerHTML = buttonsHtml;
       } else if (game.isChannelsCard) {
         let buttonsHtml = `
           <h3 style="font-size: 16px; color: var(--accent);">قنوات مهرج للشروحات</h3>
@@ -459,6 +458,10 @@
 
       document.getElementById("gameModal").classList.add("active");
     }
+
+    window.openUploadPlatform = function() {
+      openUploadPortal();
+    };
 
     function closeModal() {
       document.getElementById("gameModal").classList.remove("active");
