@@ -29,9 +29,9 @@
       background: #151921;
       border: 1px solid var(--primary);
       color: #ffffff;
-      padding: 10px 6px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       writing-mode: vertical-rl;
       z-index: 250;
@@ -291,7 +291,6 @@
     const visitsCountEl = document.getElementById("visitsCount");
     const downloadsCountEl = document.getElementById("downloadsCount");
 
-    // تحديث عرض الزوار والتحميلات لحظياً من Firebase
     onValue(visitsRef, (snapshot) => {
       visitsCountEl.textContent = snapshot.val() || 0;
     });
@@ -300,13 +299,11 @@
       downloadsCountEl.textContent = snapshot.val() || 0;
     });
 
-    // زيادة عداد الزيارات مرة واحدة لكل جلسة متصفح
     if (!sessionStorage.getItem("moharj_session_visited")) {
       sessionStorage.setItem("moharj_session_visited", "true");
       runTransaction(visitsRef, (current) => (current || 0) + 1);
     }
 
-    // دالة زيادة عداد التحميلات في قاعدة البيانات
     window.recordDownloadVisitor = function () {
       runTransaction(downloadsRef, (current) => (current || 0) + 1);
     };
@@ -316,7 +313,6 @@
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
 
-    // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
     const gamesData = [
       {
         title: "GTA San Andreas النسخة السعودية",
@@ -324,7 +320,7 @@
         desc: "نسخة معدلة بالكامل للأندرويد (API 24+) تشمل سيارات شاص وهايلوكس وكامري، جرافيك محسن، ومتوافقة مع أندرويد 11 إلى 16.",
         image: "https://via.placeholder.com/400x240/151921/e50914?text=GTA+SA+KSA",
         versions: [
-          { name: "مشغل نسخة مهرج", size: "", link: "https://www.mediafire.com/file/qoyucsyaop7pl3l/%25D9%2585%25D8%25B4%25D8%25BA%25D9%2584_%25D9%2586%25D8%25B3%25D8%25AE%25D9%2587_%25D9%2585%25D9%2587%25D8%25B1%25D8%25AC.7z/file" },
+          { name: "مشغل نسخة مهرج", size: "", link: "https://www.mediafire.com/file/qoyucsyaop7pl3l/%25D9%2585%25D8%25B4%25D8%25BA%25D9%2584_%25D9%2586%25D8%25B3%25D8%25AE%25D8%25A9_%25D9%2585%25D9%2587%25D8%25B1%25D8%25AC.7z/file" },
           { name: "ملفات نسخة مهرج", size: "3.31GB", link: "https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file" },
           { name: "ملف APK فقط (تحديث الحماية)", size: "45 MB", link: "https://mediafire.com" }
         ]
