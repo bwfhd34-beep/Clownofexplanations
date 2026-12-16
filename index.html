@@ -199,6 +199,30 @@
       font-size: 13px;
     }
 
+    /* أزرار قنوات مهرج للشروحات (أحمر مع أسود) */
+    .social-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .social-btn {
+      display: block;
+      text-align: center;
+      background: linear-gradient(45deg, #0b0d10, #e50914);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .social-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(45deg, #e50914, #0b0d10);
+    }
+
     footer {
       text-align: center;
       padding: 20px;
@@ -240,17 +264,7 @@
         </div>
       </div>
       <p id="modalDesc" style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;"></p>
-      <h3 style="font-size: 16px; color: var(--accent);">⬇️ جميع النسخ والإصدارات المتاحة:</h3>
-      <table class="versions-table">
-        <thead>
-          <tr>
-            <th>النسخة / التعديل</th>
-            <th>الحجم</th>
-            <th>التحميل</th>
-          </tr>
-        </thead>
-        <tbody id="versionsBody"></tbody>
-      </table>
+      <div id="modalContentBody"></div>
     </div>
   </div>
 
@@ -259,8 +273,24 @@
   </footer>
 
   <script>
+    // ضع روابط إنستقرام وواتساب هنا
+    const INSTAGRAM_LINK = "#";
+    const WHATSAPP_LINK = "#";
+
     // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
     const gamesData = [
+      {
+        title: "قنوات مهرج للشروحات",
+        tag: "قنوات مهرج للشروحات",
+        desc: "تواصل وتابع جديد مهرج للشروحات عبر إنستقرام وواتساب.",
+        image: "https://via.placeholder.com/400x240/0b0d10/e50914?text=MOHARJ+CHANNELS",
+        btnText: "قنوات مهرج للشروحات",
+        isChannelsCard: true,
+        channels: [
+          { name: "إنستقرام مهرج للشروحات", url: INSTAGRAM_LINK },
+          { name: "واتساب مهرج للشروحات", url: WHATSAPP_LINK }
+        ]
+      },
       {
         title: "GTA San Andreas النسخة السعودية",
         tag: "أكشن • عالم مفتوح • MOD • v2.10",
@@ -305,6 +335,7 @@
       grid.innerHTML = "";
       list.forEach((game) => {
         const originalIndex = gamesData.indexOf(game);
+        const buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
         grid.innerHTML += `
           <div class="game-card">
             <img class="game-thumb" src="${game.image}" alt="${game.title}">
@@ -314,7 +345,7 @@
                 <div class="game-title">${game.title}</div>
                 <div class="game-desc">${game.desc}</div>
               </div>
-              <button class="btn-open" onclick="openModal(${originalIndex})">عرض النسخ والتحميل ⬇️</button>
+              <button class="btn-open" onclick="openModal(${originalIndex})">${buttonLabel}</button>
             </div>
           </div>
         `;
@@ -334,17 +365,43 @@
       document.getElementById("modalTitle").innerText = game.title;
       document.getElementById("modalDesc").innerText = game.desc;
 
-      const tbody = document.getElementById("versionsBody");
-      tbody.innerHTML = "";
-      game.versions.forEach(v => {
-        tbody.innerHTML += `
-          <tr>
-            <td><strong>${v.name}</strong></td>
-            <td>${v.size}</td>
-            <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
-          </tr>
+      const modalBody = document.getElementById("modalContentBody");
+
+      if (game.isChannelsCard) {
+        let buttonsHtml = `
+          <h3 style="font-size: 16px; color: var(--accent);">قنوات مهرج للشروحات</h3>
+          <div class="social-btns">
         `;
-      });
+        game.channels.forEach(ch => {
+          buttonsHtml += `<a class="social-btn" href="${ch.url}" target="_blank" rel="noopener noreferrer">${ch.name}</a>`;
+        });
+        buttonsHtml += `</div>`;
+        modalBody.innerHTML = buttonsHtml;
+      } else {
+        let rowsHtml = "";
+        game.versions.forEach(v => {
+          rowsHtml += `
+            <tr>
+              <td><strong>${v.name}</strong></td>
+              <td>${v.size}</td>
+              <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
+            </tr>
+          `;
+        });
+        modalBody.innerHTML = `
+          <h3 style="font-size: 16px; color: var(--accent);">⬇️ جميع النسخ والإصدارات المتاحة:</h3>
+          <table class="versions-table">
+            <thead>
+              <tr>
+                <th>النسخة / التعديل</th>
+                <th>الحجم</th>
+                <th>التحميل</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
 
       document.getElementById("gameModal").classList.add("active");
     }
