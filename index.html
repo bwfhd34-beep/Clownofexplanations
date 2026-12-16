@@ -199,7 +199,7 @@
       font-size: 13px;
     }
 
-    /* أزرار قنوات مهرج للشروحات وخيارات مركز الرفع (أحمر مع أسود) */
+    /* أزرار قنوات مهرج للشروحات وخيارات مركز الرفع */
     .social-btns {
       display: flex;
       flex-direction: column;
@@ -292,22 +292,14 @@
     const visitsCountEl = document.getElementById("visitsCount");
     const downloadsCountEl = document.getElementById("downloadsCount");
 
-    // تحديث عرض الزوار والتحميلات لحظياً من Firebase
-    onValue(visitsRef, (snapshot) => {
-      visitsCountEl.textContent = snapshot.val() || 0;
-    });
+    onValue(visitsRef, (snapshot) => { visitsCountEl.textContent = snapshot.val() || 0; });
+    onValue(downloadsRef, (snapshot) => { downloadsCountEl.textContent = snapshot.val() || 0; });
 
-    onValue(downloadsRef, (snapshot) => {
-      downloadsCountEl.textContent = snapshot.val() || 0;
-    });
-
-    // زيادة عداد الزيارات مرة واحدة لكل جلسة متصفح
     if (!sessionStorage.getItem("moharj_session_visited")) {
       sessionStorage.setItem("moharj_session_visited", "true");
       runTransaction(visitsRef, (current) => (current || 0) + 1);
     }
 
-    // دالة زيادة عداد التحميلات في قاعدة البيانات
     window.recordDownloadVisitor = function () {
       runTransaction(downloadsRef, (current) => (current || 0) + 1);
     };
@@ -316,9 +308,11 @@
   <script>
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
-    const B2_UPLOAD_URL = "https://secure.backblaze.com/b2_buckets.htm";
 
-    // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
+    function openUploadPlatform(url) {
+      window.open(url, '_blank');
+    }
+
     const gamesData = [
       {
         title: "GTA San Andreas النسخة السعودية",
@@ -355,16 +349,14 @@
       },
       {
         title: "بوابة رفع الملفات (لوحة التحكم)",
-        tag: "رفع الملفات • Backblaze B2",
-        desc: "بطاقة مستقلة لفتح خيارات رفع الملفات والانتقال إلى Backblaze B2 لجلب روابط التحميل.",
+        tag: "رفع الملفات السحابي • Google Drive & MEGA",
+        desc: "بطاقة مستقلة لفتح خيارات رفع الملفات والانتقال إلى Google Drive أو MEGA لجلب روابط التحميل المباشرة.",
         image: "https://via.placeholder.com/400x240/0b0d10/f59e0b?text=UPLOAD+PORTAL",
         btnText: "خيارات رفع الملفات 📂",
         isUploadPortalCard: true,
         uploadOptions: [
-          { name: "🚗 ألعاب ومودات الجوال", url: B2_UPLOAD_URL },
-          { name: "📁 ملفات الداتا (Data)", url: B2_UPLOAD_URL },
-          { name: "🎧 مجسمات وتعديلات 3D", url: B2_UPLOAD_URL },
-          { name: "☁️ فتح منصة Backblaze B2 كاملة", url: B2_UPLOAD_URL }
+          { name: "☁️ الرفع عبر Google Drive", url: "https://drive.google.com" },
+          { name: "☁️ الرفع عبر MEGA", url: "https://mega.nz" }
         ]
       },
       {
@@ -421,11 +413,11 @@
 
       if (game.isUploadPortalCard) {
         let buttonsHtml = `
-          <h3 style="font-size: 16px; color: var(--accent);">خيارات رفع الملفات</h3>
+          <h3 style="font-size: 16px; color: var(--accent);">اختر منصة الرفع:</h3>
           <div class="social-btns">
         `;
         game.uploadOptions.forEach(opt => {
-          buttonsHtml += `<a class="social-btn" href="${opt.url}" target="_blank" rel="noopener noreferrer">${opt.name}</a>`;
+          buttonsHtml += `<button class="social-btn" onclick="openUploadPlatform('${opt.url}')">${opt.name}</button>`;
         });
         buttonsHtml += `</div>`;
         modalBody.innerHTML = buttonsHtml;
