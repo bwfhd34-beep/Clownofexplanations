@@ -316,44 +316,8 @@
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
 
-    const GTA6_ART_IMAGE = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#090b10"/>
-            <stop offset="55%" stop-color="#1d0914"/>
-            <stop offset="100%" stop-color="#e50914"/>
-          </linearGradient>
-          <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#14171f"/>
-            <stop offset="100%" stop-color="#07080b"/>
-          </linearGradient>
-          <radialGradient id="glowRed" cx="50%" cy="55%" r="50%">
-            <stop offset="0%" stop-color="#ff1e2d" stop-opacity="0.65"/>
-            <stop offset="100%" stop-color="#ff1e2d" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="800" height="450" fill="url(#sky)"/>
-        <circle cx="400" cy="240" r="240" fill="url(#glowRed)"/>
-        <rect x="65" y="95" width="75" height="195" rx="6" fill="#0d1017" opacity="0.9"/>
-        <rect x="155" y="135" width="65" height="155" rx="6" fill="#121620" opacity="0.85"/>
-        <rect x="580" y="120" width="70" height="170" rx="6" fill="#121620" opacity="0.85"/>
-        <rect x="665" y="80" width="80" height="210" rx="6" fill="#0d1017" opacity="0.9"/>
-        <polygon points="0,290 800,290 800,450 0,450" fill="url(#road)"/>
-        <line x1="400" y1="295" x2="400" y2="450" stroke="#f59e0b" stroke-width="5" stroke-dasharray="26 18"/>
-        <line x1="250" y1="295" x2="110" y2="450" stroke="#e50914" stroke-width="3" opacity="0.75"/>
-        <line x1="550" y1="295" x2="690" y2="450" stroke="#e50914" stroke-width="3" opacity="0.75"/>
-        <ellipse cx="400" cy="378" rx="145" ry="20" fill="#e50914" opacity="0.45"/>
-        <path d="M275 352 L305 316 L495 316 L525 352 L532 374 L268 374 Z" fill="#11141c" stroke="#f59e0b" stroke-width="2.5"/>
-        <path d="M320 318 L345 292 L455 292 L480 318 Z" fill="#1f2636" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
-        <rect x="285" y="344" width="52" height="9" rx="4" fill="#ff2a38"/>
-        <rect x="463" y="344" width="52" height="9" rx="4" fill="#ff2a38"/>
-        <circle cx="322" cy="374" r="24" fill="#090a0e" stroke="#f59e0b" stroke-width="3"/>
-        <circle cx="478" cy="374" r="24" fill="#090a0e" stroke="#f59e0b" stroke-width="3"/>
-        <text x="400" y="72" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="900" font-family="Arial, sans-serif" letter-spacing="3">GTA SA • 6 MOD</text>
-        <text x="400" y="106" text-anchor="middle" fill="#f59e0b" font-size="18" font-weight="700" font-family="Arial, sans-serif" letter-spacing="2">REALISTIC CARS &amp; ULTRA GRAPHICS</text>
-      </svg>
-    `);
+    const GTA6_SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#090b10'/><stop offset='55%' stop-color='#1d0914'/><stop offset='100%' stop-color='#e50914'/></linearGradient><linearGradient id='road' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#14171f'/><stop offset='100%' stop-color='#07080b'/></linearGradient><radialGradient id='glowRed' cx='50%' cy='55%' r='50%'><stop offset='0%' stop-color='#ff1e2d' stop-opacity='0.65'/><stop offset='100%' stop-color='#ff1e2d' stop-opacity='0'/></radialGradient></defs><rect width='800' height='450' fill='url(#sky)'/><circle cx='400' cy='240' r='240' fill='url(#glowRed)'/><rect x='65' y='95' width='75' height='195' rx='6' fill='#0d1017' opacity='0.9'/><rect x='155' y='135' width='65' height='155' rx='6' fill='#121620' opacity='0.85'/><rect x='580' y='120' width='70' height='170' rx='6' fill='#121620' opacity='0.85'/><rect x='665' y='80' width='80' height='210' rx='6' fill='#0d1017' opacity='0.9'/><polygon points='0,290 800,290 800,450 0,450' fill='url(#road)'/><line x1='400' y1='295' x2='400' y2='450' stroke='#f59e0b' stroke-width='5' stroke-dasharray='26 18'/><line x1='250' y1='295' x2='110' y2='450' stroke='#e50914' stroke-width='3' opacity='0.75'/><line x1='550' y1='295' x2='690' y2='450' stroke='#e50914' stroke-width='3' opacity='0.75'/><ellipse cx='400' cy='378' rx='145' ry='20' fill='#e50914' opacity='0.45'/><path d='M275 352 L305 316 L495 316 L525 352 L532 374 L268 374 Z' fill='#11141c' stroke='#f59e0b' stroke-width='2.5'/><path d='M320 318 L345 292 L455 292 L480 318 Z' fill='#1f2636' stroke='#ffffff' stroke-width='1.5' opacity='0.9'/><rect x='285' y='344' width='52' height='9' rx='4' fill='#ff2a38'/><rect x='463' y='344' width='52' height='9' rx='4' fill='#ff2a38'/><circle cx='322' cy='374' r='24' fill='#090a0e' stroke='#f59e0b' stroke-width='3'/><circle cx='478' cy='374' r='24' fill='#090a0e' stroke='#f59e0b' stroke-width='3'/><text x='400' y='72' text-anchor='middle' fill='#ffffff' font-size='38' font-weight='900' font-family='Arial, sans-serif' letter-spacing='3'>GTA SA • 6 MOD</text><text x='400' y='106' text-anchor='middle' fill='#f59e0b' font-size='18' font-weight='700' font-family='Arial, sans-serif' letter-spacing='2'>REALISTIC CARS &amp; ULTRA GRAPHICS</text></svg>";
+    const GTA6_ART_IMAGE = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(GTA6_SVG)));
 
     // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
     const gamesData = [
@@ -451,4 +415,41 @@
           buttonsHtml += `<a class="social-btn" href="${ch.url}" target="_blank" rel="noopener noreferrer">${ch.name}</a>`;
         });
         buttonsHtml += `</div>`;
-        modal
+        modalBody.innerHTML = buttonsHtml;
+      } else {
+        let rowsHtml = "";
+        game.versions.forEach(v => {
+          rowsHtml += `
+            <tr>
+              <td><strong>${v.name}</strong></td>
+              <td>${v.size}</td>
+              <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
+            </tr>
+          `;
+        });
+        modalBody.innerHTML = `
+          <h3 style="font-size: 16px; color: var(--accent);">⬇️ جميع النسخ والإصدارات المتاحة:</h3>
+          <table class="versions-table">
+            <thead>
+              <tr>
+                <th>النسخة / التعديل</th>
+                <th>الحجم</th>
+                <th>التحميل</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("gameModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("gameModal").classList.remove("active");
+    }
+
+    renderGames(gamesData);
+  </script>
+</body>
+</html>
