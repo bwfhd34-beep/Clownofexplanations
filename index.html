@@ -20,7 +20,7 @@
     body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
 
-    /* عداد الزوار في طرف الشاشة */
+    /* عداد الزوار والتحميلات في طرف الشاشة */
     .visitor-badge {
       position: fixed;
       top: 50%;
@@ -235,7 +235,9 @@
 </head>
 <body>
 
-  <div class="visitor-badge">الزوار: <span id="downloadVisitorCount">0</span></div>
+  <div class="visitor-badge">
+    الزوار: <span id="visitsCount">0</span> | التحميلات: <span id="downloadsCount">0</span>
+  </div>
 
   <header>
     <div class="nav-container">
@@ -271,6 +273,44 @@
   <footer>
     جميع الحقوق محفوظة © 2026 - <strong>Black WAD Studios</strong>
   </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const visitsRef = ref(db, "stats/visits");
+    const downloadsRef = ref(db, "stats/downloads");
+
+    const visitsCountEl = document.getElementById("visitsCount");
+    const downloadsCountEl = document.getElementById("downloadsCount");
+
+    // تحديث عرض الزوار والتحميلات لحظياً من Firebase
+    onValue(visitsRef, (snapshot) => {
+      visitsCountEl.textContent = snapshot.val() || 0;
+    });
+
+    onValue(downloadsRef, (snapshot) => {
+      downloadsCountEl.textContent = snapshot.val() || 0;
+    });
+
+    // زيادة عداد الزيارات مرة واحدة لكل جلسة متصفح
+    if (!sessionStorage.getItem("moharj_session_visited")) {
+      sessionStorage.setItem("moharj_session_visited", "true");
+      runTransaction(visitsRef, (current) => (current || 0) + 1);
+    }
+
+    // دالة زيادة عداد التحميلات في قاعدة البيانات
+    window.recordDownloadVisitor = function () {
+      runTransaction(downloadsRef, (current) => (current || 0) + 1);
+    };
+  </script>
 
   <script>
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
@@ -314,21 +354,6 @@
     ];
 
     const grid = document.getElementById("gamesGrid");
-    const visitorCountEl = document.getElementById("downloadVisitorCount");
-    const counterStorageKey = "moharj_download_visitors_count";
-
-    function syncVisitorDisplay(val) {
-      visitorCountEl.textContent = val;
-    }
-
-    const savedVisitors = Number(localStorage.getItem(counterStorageKey) || 0);
-    syncVisitorDisplay(savedVisitors);
-
-    function recordDownloadVisitor() {
-      const nextCount = Number(localStorage.getItem(counterStorageKey) || 0) + 1;
-      localStorage.setItem(counterStorageKey, nextCount);
-      syncVisitorDisplay(nextCount);
-    }
 
     function renderGames(list) {
       grid.innerHTML = "";
