@@ -3,117 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملفات نسخه مهرج</title>
+  <title>مهرج للشروحات</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
     body {
-      background: #0d0f14;
-      color: #f3f4f6;
       min-height: 100vh;
+      background: radial-gradient(circle at top, #1b1116 0%, #0b0d12 65%);
+      color: #f9fafb;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 72px 18px 32px;
       position: relative;
+      overflow-x: hidden;
     }
-    .edge-counter {
+
+    .top-counter {
       position: fixed;
-      top: 16px;
-      right: 16px;
-      background: #1f2433;
+      top: 14px;
+      right: 14px;
+      background: #171b26;
       border: 1px solid #ef4444;
-      color: #fca5a5;
-      padding: 6px 12px;
+      color: #fecaca;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 700;
-      z-index: 20;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      font-weight: 800;
+      z-index: 30;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
-    .card {
+
+    .left-telegram {
+      position: fixed;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 9px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      writing-mode: vertical-rl;
+      z-index: 30;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .left-telegram:hover {
+      background: #0369a1;
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    .wrapper {
       width: 100%;
-      max-width: 480px;
-      background: #161922;
+      max-width: 720px;
+      background: rgba(20, 24, 34, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #f87171;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: #9ca3af;
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .box-card {
+      background: #0f131c;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .header {
-      margin-bottom: 20px;
+
+    .box-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 68, 68, 0.45);
     }
-    h1 { font-size: 1.3rem; color: #ffffff; }
-    .file-box {
-      background: #11141c;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .file-name {
-      font-size: 1.05rem;
+
+    .box-tag {
+      font-size: 0.75rem;
       font-weight: 700;
       color: #fbbf24;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
-    .btn {
+
+    .box-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .box-desc {
+      font-size: 0.82rem;
+      color: #9ca3af;
+      line-height: 1.45;
+    }
+
+    .action-btn {
       display: block;
       width: 100%;
       text-align: center;
       text-decoration: none;
-      padding: 13px 16px;
+      padding: 11px 12px;
       border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      transition: 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
     }
-    .btn-download {
+
+    .btn-red {
       background: #dc2626;
       color: #ffffff;
     }
-    .btn-download:hover { background: #b91c1c; }
-    .btn-telegram {
-      background: #0284c7;
+
+    .btn-red:hover {
+      background: #b91c1c;
+    }
+
+    .btn-gold {
+      background: #d97706;
       color: #ffffff;
     }
-    .btn-telegram:hover { background: #0369a1; }
-    .note {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: #9ca3af;
-      line-height: 1.5;
+
+    .btn-gold:hover {
+      background: #b45309;
+    }
+
+    .sub-panel {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .sub-panel.open {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-link {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #1a2030;
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sub-link:hover {
+      background: #242c42;
+    }
+
+    @media (max-width: 520px) {
+      .dual-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-title {
+        font-size: 1.4rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="edge-counter">الزوار: <span id="visitor-count">...</span></div>
+  <div class="top-counter">الزوار: <span id="visitor-count">1</span></div>
 
-  <div class="card">
-    <div class="header">
-      <h1>ملفات نسخه مهرج</h1>
+  <a
+    class="left-telegram"
+    href="https://t.me/+IPqKzT6xsoE3YWM0"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    تليجرام
+  </a>
+
+  <div class="wrapper">
+    <div class="brand-header">
+      <div class="brand-badge">القائمة الرئيسية</div>
+      <h1 class="brand-title">مهرج للشروحات</h1>
+      <p class="brand-sub">اختر القسم المناسب للنسخة أو الملفات الأخيرة</p>
     </div>
 
-    <div class="file-box">
-      <div class="file-name">ملفات نسخه مهرج</div>
-      <a
-        class="btn btn-download"
-        href="https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        تحميل الملف الآن
-      </a>
+    <div class="dual-grid">
+      <div class="box-card">
+        <div>
+          <div class="box-tag">القائمة الأولى</div>
+          <div class="box-title">النسخة والنسخة المعدلة</div>
+          <p class="box-desc">ادخل لفتح النسخة أو النسخة المعدلة وملفات التحديث.</p>
+        </div>
+
+        <div>
+          <button type="button" class="action-btn btn-red" onclick="toggleVersions()">
+            دخول القائمة الأولى
+          </button>
+
+          <div id="versions-panel" class="sub-panel">
+            <a
+              class="sub-link"
+              href="https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              النسخة الأساسية
+            </a>
+            <a
+              class="sub-link"
+              href="https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              النسخة المعدلة
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <div>
+          <div class="box-tag">الملفات الأخيرة</div>
+          <div class="box-title">ملفات نسخه مهرج</div>
+          <p class="box-desc">تحميل أحدث حزمة ملفات مباشرة عبر MediaFire.</p>
+        </div>
+
+        <a
+          class="action-btn btn-gold"
+          href="https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          تحميل ملفات نسخه مهرج
+        </a>
+      </div>
     </div>
+  </div>
 
-    <a
-      class="btn btn-telegram"
-      href="https://t.me/+IPqKzT6xsoE3YWM0"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      قناة التليجرام
-    </a>
+  <script>
+    function toggleVersions() {
+      const panel = document.getElementById("versions-panel");
+      panel.classList.toggle("open");
+    }
 
-    <p class="note">
+    const countEl = document.getElementById("visitor-count");
+    const namespace = "moharj-shorouhat-files";
+    const key = "main-page-visits";
 
-      
+    const localVisits = Number(localStorage.getItem("moharj_local_visits") || 0) + 1;
+    localStorage.setItem("moharj_local_visits", localVisits);
+    countEl.textContent = localVisits;
+
+    fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (typeof data.count === "number") {
+          countEl.textContent = data.count;
+        }
+      })
+      .catch(() => {
+        countEl.textContent = localVisits;
+      });
+  </script>
+</body>
+</html>
+
