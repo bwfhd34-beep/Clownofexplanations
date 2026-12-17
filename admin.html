@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة - إنشاء الأكواد</title>
+  <style>
+    :root {
+      --bg-main: #09111a;
+      --bg-card: #101d2b;
+      --primary: #38bdf8;
+      --accent: #7dd3fc;
+      --text-main: #f0f9ff;
+      --text-muted: #94a3b8;
+      --border: #1e3a52;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    h2 { font-size: 20px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    input[type="text"], input[type="url"], select {
+      width: 100%;
+      background: #0d1a26;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    input:focus { border-color: var(--primary); }
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #06131f;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    #msg { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 700; display: none; }
+    .msg-ok { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+    .msg-err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca; }
+    .generated-code {
+      margin-top: 16px;
+      background: #060d14;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-family: monospace;
+      font-size: 16px;
+      color: var(--primary);
+      display: none;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>🔐 إنشاء كود تفعيل جديد</h2>
+    <p>قم بتعبئة البيانات لتوليد كود وحفظه مباشرة في قاعدة البيانات.</p>
+
+    <label for="codeLabel">اسم أو وصف الكود</label>
+    <input type="text" id="codeLabel" placeholder="مثال: نسخة GTA السعودية" autocomplete="off">
+
+    <label for="downloadUrl">رابط التحميل</label>
+    <input type="url" id="downloadUrl" placeholder="https://www.mediafire.com/file/...">
+
+    <label for="expiry">صلاحية الكود</label>
+    <select id="expiry">
+      <option value="0">بدون تاريخ انتهاء</option>
+      <option value="86400000">صالح لمدة 24 ساعة</option>
+      <option value="604800000">صالح لمدة 7 أيام</option>
+      <option value="2592000000">صالح لمدة 30 يوم</option>
+    </select>
+
+    <button type="button" id="generateBtn">توليد وحفظ الكود</button>
+
+    <div id="msg"></div>
+    <div id="generatedCode" class="generated-code"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const labelInput = document.getElementById("codeLabel");
+    const urlInput = document.getElementById("downloadUrl");
+    const expirySelect = document.getElementById("expiry");
+    const btn = document.getElementById("generateBtn");
+    const msg = document.getElementById("msg");
+    const codeBox = document.getElementById("generatedCode");
+
+    function createRandomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let res = "WAD-";
+      for (let i = 0; i < 8; i++) {
+        res += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return res;
+    }
+
+    btn.addEventListener("click", async () => {
+      const label = labelInput.value.trim();
+      const url = urlInput.value.trim();
+
+      if (!label || !url) {
+        msg.textContent = "يرجى إدخال اسم الكود ورابط التحميل.";
+        msg.className = "msg-err";
+        codeBox.style.display = "none";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "جاري الحفظ...";
+      msg.className = "";
+      msg.textContent = "";
+
+      const code = createRandomCode();
+      const expiryVal = Number(expirySelect.value);
+      const expiresAt = expiryVal > 0 ? Date.now() + expiryVal : null;
+
+      try {
+        await set(ref(db, "codes/" + code), {
+          label: label,
+          downloadUrl: url,
+          createdAt: Date.now(),
+          expiresAt: expiresAt,
+          used: false
+        });
+
+        msg.textContent = "تم إنشاء الكود وحفظه بنجاح!";
+        msg.className = "msg-ok";
+
+        codeBox.textContent = code;
+        codeBox.style.display = "block";
+        labelInput.value = "";
+        urlInput.value = "";
+      } catch (err) {
+        console.error(err);
+        msg.textContent = "حدث خطأ أثناء الاتصال بقاعدة البيانات.";
+        msg.className = "msg-err";
+        codeBox.style.display = "none";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "توليد وحفظ الكود";
+      }
+    });
+  </script>
+</body>
+</html>
