@@ -149,6 +149,7 @@
       height: 230px;
       overflow: hidden;
       background: #0d1d2d;
+      cursor: pointer;
     }
     .game-thumb {
       display: block;
@@ -168,7 +169,7 @@
     }
     .game-info { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .game-tag { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
-    .game-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .game-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; cursor: pointer; }
     .game-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
     .btn-open {
       background: linear-gradient(135deg, #38bdf8, #0284c7);
@@ -448,7 +449,7 @@
     <div class="games-grid" id="gamesGrid"></div>
   </div>
 
-  <!-- نافذة عرض النسخ -->
+  <!-- نافذة عرض تفاصيل اللعبة والنسخ -->
   <div class="modal" id="gameModal">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal()">✕</button>
@@ -599,10 +600,8 @@
   </script>
 
   <script>
-    // رقم الواتساب بصيغة دولية بدون صفر البداية أو علامة +
     const WHATSAPP_NUMBER = "966539968554";
-    // ضع يوزر التليجرام هنا بدون @ (مثال: moharj_dev)
-    const TELEGRAM_USERNAME = "YOUR_TELEGRAM_USERNAME";
+    const TELEGRAM_USERNAME = "moos334";
 
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
@@ -659,20 +658,27 @@
       grid.innerHTML = "";
       list.forEach((game) => {
         const originalIndex = gamesData.indexOf(game);
-        const buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
         const fitClass = game.isGta6Card ? " gta6-fit" : "";
+
+        let actionButtonHtml = "";
+        if (game.isChannelsCard) {
+          actionButtonHtml = `<button class="btn-open" onclick="openModal(${originalIndex})">${game.btnText}</button>`;
+        } else {
+          actionButtonHtml = `<button class="btn-open" onclick="openRequestModal(${originalIndex}, 0)">طلب النسخة</button>`;
+        }
+
         grid.innerHTML += `
           <div class="game-card">
-            <div class="game-thumb-box">
+            <div class="game-thumb-box" onclick="openModal(${originalIndex})">
               <img class="game-thumb${fitClass}" src="${game.image}" alt="${game.title}">
             </div>
             <div class="game-info">
               <div>
                 <div class="game-tag">${game.tag}</div>
-                <div class="game-title">${game.title}</div>
+                <div class="game-title" onclick="openModal(${originalIndex})">${game.title}</div>
                 <div class="game-desc">${game.desc}</div>
               </div>
-              <button class="btn-open" onclick="openModal(${originalIndex})">${buttonLabel}</button>
+              ${actionButtonHtml}
             </div>
           </div>
         `;
@@ -741,7 +747,7 @@
 
     function openRequestModal(gameIdx, verIdx) {
       const game = gamesData[gameIdx];
-      const ver = game.versions[verIdx];
+      const ver = game.versions[verIdx] || game.versions[0];
 
       window.currentRequestMeta = {
         gameTitle: game.title,
