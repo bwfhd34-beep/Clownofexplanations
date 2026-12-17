@@ -3,243 +3,522 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المتجر والنسخ - تفعيل الأكواد</title>
+  <title>Black WAD - م/موقع مهرج للشروحات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --bg-main: #09111a;
+      --bg-card: #101d2b;
+      --bg-modal: #142436;
+      --primary: #38bdf8;
+      --accent: #7dd3fc;
+      --text-main: #f0f9ff;
+      --text-muted: #94a3b8;
+      --border: #1e3a52;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
-      margin: 0;
-      padding: 20px;
-      background: #0b1120;
-      color: #f8fafc;
+      background: radial-gradient(circle at top, #12263a 0%, var(--bg-main) 55%);
+      color: var(--text-main);
       line-height: 1.6;
+      padding-bottom: 70px;
+      min-height: 100vh;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
+    a { text-decoration: none; color: inherit; }
+
+    /* عداد الزوار والتحميلات في أسفل منتصف الشاشة */
+    .visitor-badge {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16, 29, 43, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      color: var(--text-main);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      z-index: 250;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.2), 0 8px 20px rgba(0, 0, 0, 0.45);
     }
-    .header {
-      text-align: center;
+    .visitor-badge span {
+      color: var(--accent);
+    }
+
+    /* الهيدر */
+    header {
+      background: rgba(11, 20, 31, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.12);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+    .logo span { color: var(--primary); }
+    .tg-link {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.45));
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      color: #e0f2fe;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tg-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .search-box {
+      display: flex;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      flex-grow: 1;
+      max-width: 320px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 9px 12px;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    /* الحاوية والشبكة */
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 15px; }
+
+    /* صندوق التحقق من الأكواد بنفس طابع الموقع */
+    .code-box {
+      background: linear-gradient(180deg, rgba(22, 40, 59, 0.92), var(--bg-card));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 16px;
       margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
-    .header h1 {
-      margin: 0 0 8px;
-      font-size: 1.8rem;
-      color: #ffffff;
+    .code-box-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
-    .header p {
-      margin: 0;
-      color: #94a3b8;
+    .code-box-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
-    .card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    h2, h3 {
-      margin-top: 0;
-      color: #ffffff;
-    }
-    .muted {
-      color: #94a3b8;
-      font-size: 0.92rem;
-    }
-    .code-row {
+    .code-form {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 10px;
     }
-    input[type="text"] {
-      flex: 1 1 240px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid #374151;
-      background: #0b1120;
-      color: #ffffff;
-      font-size: 1rem;
+    .code-form input {
+      flex: 1 1 220px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
     }
-    button, .btn-link {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.95rem;
+    .code-form input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+    .btn-verify {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #06131f;
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 14px;
       cursor: pointer;
-      text-decoration: none;
-      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    button:hover, .btn-link:hover {
-      opacity: 0.9;
+    .btn-verify:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
     }
-    .btn-primary {
-      background: #2563eb;
-      color: #ffffff;
+    .btn-verify:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #ffffff;
+    .code-status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
     }
-    .btn-telegram {
-      background: #0284c7;
-      color: #ffffff;
+    .code-status.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
     }
-    .status-box {
+    .code-status.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+    .unlocked-box {
+      display: none;
       margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      display: none;
-      font-weight: 600;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
-    .status-success {
-      display: block;
-      background: rgba(22, 163, 74, 0.18);
-      border: 1px solid #16a34a;
-      color: #86efac;
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      border-right: 4px solid var(--primary);
+      padding-right: 12px;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
-    .status-error {
-      display: block;
-      background: rgba(220, 38, 38, 0.18);
-      border: 1px solid #dc2626;
-      color: #fca5a5;
-    }
-    .download-area {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #1f2937;
-    }
-    .grid {
+    .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 16px;
-      margin-top: 14px;
     }
-    .item-box {
-      background: #0b1120;
-      border: 1px solid #1f2937;
+    .game-card {
+      background: linear-gradient(180deg, rgba(22, 40, 59, 0.92), var(--bg-card));
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(37, 99, 235, 0.18);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      margin-bottom: 10px;
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.18);
     }
-    .actions {
+    .game-thumb-box {
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      background: #0d1d2d;
+    }
+    .game-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      object-fit: cover;
+      transform: scale(1.16);
+      transform-origin: center;
+    }
+    .game-thumb.gta6-fit {
+      transform: scale(1.38);
+      background: #ffffff;
+    }
+    .game-info { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .game-tag { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .game-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .game-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .btn-open {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #06131f;
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-open:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    }
+
+    /* نافذة تفاصيل اللعبة والنسخ */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 18, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      padding: 15px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: linear-gradient(180deg, #182c42, var(--bg-modal));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      margin: auto;
+      box-shadow: 0 12px 35px rgba(56, 189, 248, 0.16);
+    }
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #1e354d;
+      color: var(--accent);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .modal-header {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
+      flex-direction: column;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+    .modal-icon-box {
+      width: 100%;
+      height: 230px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+      background: #0d1d2d;
+    }
+    .modal-icon {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+      transform-origin: center;
+    }
+    .modal-icon.gta6-fit {
+      transform: scale(1.38);
+      background: #ffffff;
+    }
+    .versions-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: var(--bg-main);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .versions-table th, .versions-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      font-size: 13px;
+    }
+    .versions-table th { background: #132538; color: var(--accent); }
+    .dl-btn {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #06131f;
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-weight: 800;
+      display: inline-block;
+      font-size: 13px;
+      box-shadow: 0 2px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    /* أزرار قنوات مهرج للشروحات (أزرق سماوي بلمعة هادئة) */
+    .social-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .social-btn {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(14, 34, 54, 0.95), rgba(2, 132, 199, 0.45));
+      color: var(--text-main);
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.16);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.32);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
+
+  <div class="visitor-badge">
+    الزوار: <span id="visitsCount">0</span> | التحميلات: <span id="downloadsCount">0</span>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">🎮 <span>Black WAD</span> | مهرج للشروحات </div>
+      <a class="tg-link" href="https://t.me/+IPqKzT6xsoE3YWM0" target="_blank" rel="noopener noreferrer">تليجرام</a>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو نسخة..." onkeyup="filterGames()">
+      </div>
+    </div>
+  </header>
+
   <div class="container">
-    <div class="header">
-      <h1>قائمة النسخ وتفعيل الأكواد</h1>
-      <p>استعرض النسخ المتاحة، اطلب نسختك، أو فعّل كودك للوصول للتحميل</p>
-    </div>
-
-    <!-- قسم التحقق من الكود -->
-    <div class="card">
-      <h2>تفعيل كود النسخة</h2>
-      <p class="muted">أدخل كود التفعيل للتحقق من صلاحيته وفتح رابط التحميل الخاص بك.</p>
-
-      <div class="code-row">
-        <input type="text" id="codeInput" placeholder="أدخل كود التفعيل هنا..." autocomplete="off">
-        <button type="button" class="btn-primary" id="verifyBtn">تحقق من الكود</button>
+    <!-- إضافة نظام التحقق من الأكواد فوق قائمة الألعاب -->
+    <div class="code-box">
+      <div class="code-box-title">🔐 تفعيل كود التحميل</div>
+      <div class="code-box-sub">أدخل كود التفعيل للتحقق منه في قاعدة البيانات وفتح رابط التحميل الخاص بك.</div>
+      <div class="code-form">
+        <input type="text" id="activationCodeInput" placeholder="اكتب كود التفعيل هنا..." autocomplete="off">
+        <button type="button" class="btn-verify" id="verifyCodeBtn">تحقق من الكود</button>
       </div>
-
-      <div id="statusMsg" class="status-box"></div>
-
-      <div id="downloadArea" class="download-area">
-        <p>تم تفعيل الكود بنجاح! رابط التحميل جاهز:</p>
-        <a id="downloadLink" class="btn-link btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">فتح رابط التحميل</a>
+      <div id="codeStatusMsg" class="code-status"></div>
+      <div id="unlockedDownloadBox" class="unlocked-box">
+        <a id="unlockedDownloadBtn" class="dl-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="recordDownloadVisitor()">تحميل النسخة المفعلة ⬇️</a>
       </div>
     </div>
 
-    <!-- قسم عرض النسخ والألعاب وطلب الشراء -->
-    <div class="card">
-      <h2>النسخ المتاحة</h2>
-      <p class="muted">اختر النسخة المطلوبة وتواصل مباشرة لإتمام الطلب واستلام كود التفعيل.</p>
+    <div class="section-title">🔥 مهرج للشروحات🤡 </div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
 
-      <div class="grid">
-        <div class="item-box">
-          <div>
-            <span class="badge">نسخة مميزة</span>
-            <h3>نسخة الجوال الكاملة</h3>
-            <p class="muted">نسخة جاهزة ومعدلة مع دعم كامل وسريع.</p>
-          </div>
-          <div class="actions">
-            <a class="btn-link btn-whatsapp" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9" target="_blank" rel="noopener noreferrer">طلب عبر واتساب</a>
-            <a class="btn-link btn-telegram" href="https://t.me/username" target="_blank" rel="noopener noreferrer">تليجرام</a>
-          </div>
+  <!-- نافذة عرض النسخ -->
+  <div class="modal" id="gameModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-icon-box">
+          <img id="modalImg" class="modal-icon" src="" alt="">
         </div>
-
-        <div class="item-box">
-          <div>
-            <span class="badge">إضافات ومودات</span>
-            <h3>حزمة الإضافات والمجسمات</h3>
-            <p class="muted">إضافات وتعديلات جاهزة للتركيب والاستخدام.</p>
-          </div>
-          <div class="actions">
-            <a class="btn-link btn-whatsapp" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer">طلب عبر واتساب</a>
-            <a class="btn-link btn-telegram" href="https://t.me/username" target="_blank" rel="noopener noreferrer">تليجرام</a>
-          </div>
+        <div>
+          <span id="modalTag" class="game-tag"></span>
+          <h2 id="modalTitle" style="font-size: 20px; font-weight: 900;"></h2>
         </div>
       </div>
+      <p id="modalDesc" style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;"></p>
+      <div id="modalContentBody"></div>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  <footer>
+    جميع الحقوق محفوظة © 2026 - <strong>Black WAD Studios</strong>
+  </footer>
 
-    // ضع بيانات مشروعك من Firebase هنا
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, get, update, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const codeInput = document.getElementById("codeInput");
-    const verifyBtn = document.getElementById("verifyBtn");
-    const statusMsg = document.getElementById("statusMsg");
-    const downloadArea = document.getElementById("downloadArea");
-    const downloadLink = document.getElementById("downloadLink");
+    const visitsRef = ref(db, "stats/visits");
+    const downloadsRef = ref(db, "stats/downloads");
 
-    function showStatus(message, isSuccess) {
-      statusMsg.textContent = message;
-      statusMsg.className = "status-box " + (isSuccess ? "status-success" : "status-error");
+    const visitsCountEl = document.getElementById("visitsCount");
+    const downloadsCountEl = document.getElementById("downloadsCount");
+
+    // تحديث عرض الزوار والتحميلات لحظياً من Firebase
+    onValue(visitsRef, (snapshot) => {
+      visitsCountEl.textContent = snapshot.val() || 0;
+    });
+
+    onValue(downloadsRef, (snapshot) => {
+      downloadsCountEl.textContent = snapshot.val() || 0;
+    });
+
+    // زيادة عداد الزيارات مرة واحدة لكل جلسة متصفح
+    if (!sessionStorage.getItem("moharj_session_visited")) {
+      sessionStorage.setItem("moharj_session_visited", "true");
+      runTransaction(visitsRef, (current) => (current || 0) + 1);
+    }
+
+    // دالة زيادة عداد التحميلات في قاعدة البيانات
+    window.recordDownloadVisitor = function () {
+      runTransaction(downloadsRef, (current) => (current || 0) + 1);
+    };
+
+    // التحقق من أكواد التفعيل في مسار codes داخل Firebase
+    const codeInput = document.getElementById("activationCodeInput");
+    const verifyBtn = document.getElementById("verifyCodeBtn");
+    const statusMsg = document.getElementById("codeStatusMsg");
+    const unlockedBox = document.getElementById("unlockedDownloadBox");
+    const unlockedBtn = document.getElementById("unlockedDownloadBtn");
+
+    function showCodeStatus(text, isSuccess) {
+      statusMsg.textContent = text;
+      statusMsg.className = "code-status " + (isSuccess ? "ok" : "err");
     }
 
     verifyBtn.addEventListener("click", async () => {
       const code = codeInput.value.trim();
-      downloadArea.style.display = "none";
+      unlockedBox.style.display = "none";
 
       if (!code) {
-        showStatus("يرجى إدخال كود التفعيل أولاً.", false);
+        showCodeStatus("أدخل كود التفعيل أولاً.", false);
         return;
       }
 
@@ -247,22 +526,20 @@
       verifyBtn.textContent = "جاري التحقق...";
 
       try {
-        const snapshot = await get(ref(db, "codes/" + code));
-
-        if (!snapshot.exists()) {
-          showStatus("الكود غير صحيح أو غير موجود.", false);
+        const snap = await get(ref(db, "codes/" + code));
+        if (!snap.exists()) {
+          showCodeStatus("الكود غير صحيح أو غير موجود.", false);
           return;
         }
 
-        const data = snapshot.val();
-
-        if (data.used === true) {
-          showStatus("هذا الكود تم استخدامه مسبقاً.", false);
+        const item = snap.val();
+        if (item.used === true) {
+          showCodeStatus("هذا الكود تم استخدامه مسبقاً.", false);
           return;
         }
 
-        if (data.expiresAt && Date.now() > Number(data.expiresAt)) {
-          showStatus("انتهت صلاحية هذا الكود.", false);
+        if (item.expiresAt && Date.now() > Number(item.expiresAt)) {
+          showCodeStatus("انتهت صلاحية هذا الكود.", false);
           return;
         }
 
@@ -271,20 +548,161 @@
           usedAt: Date.now()
         });
 
-        showStatus("تم التحقق من الكود وتفعيله بنجاح.", true);
+        showCodeStatus("تم تفعيل الكود بنجاح! رابط التحميل جاهز.", true);
 
-        if (data.downloadUrl) {
-          downloadLink.href = data.downloadUrl;
-          downloadArea.style.display = "block";
+        if (item.downloadUrl) {
+          unlockedBtn.href = item.downloadUrl;
+          unlockedBtn.textContent = item.label ? `تحميل ${item.label} ⬇️` : "تحميل النسخة المفعلة ⬇️";
+          unlockedBox.style.display = "block";
         }
-      } catch (error) {
-        console.error(error);
-        showStatus("حدث خطأ أثناء الاتصال بقاعدة البيانات. تحقق من إعدادات Firebase.", false);
+      } catch (err) {
+        console.error(err);
+        showCodeStatus("تعذر التحقق من الكود، راجع الاتصال بقاعدة البيانات.", false);
       } finally {
         verifyBtn.disabled = false;
         verifyBtn.textContent = "تحقق من الكود";
       }
     });
+  </script>
+
+  <script>
+    const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
+    const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
+
+    // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
+    const gamesData = [
+      {
+        title: "GTA San Andreas النسخة السعودية",
+        tag: "أكشن • عالم مفتوح • MOD • v2.10",
+        desc: "نسخة معدلة بالكامل للأندرويد (API 24+) تشمل سيارات شاص وهايلوكس وكامري، جرافيك محسن، ومتوافقة مع أندرويد 11 إلى 16.",
+        image: "https://i.postimg.cc/XNdw525S/Picsart-26-12-02-23-35-23-067.png",
+        versions: [
+          { name: "مشغل نسخة مهرج", size: "", link: "https://www.mediafire.com/file/qoyucsyaop7pl3l/%25D9%2585%25D8%25B4%25D8%25BA%25D9%2584_%25D9%2586%25D8%25B3%25D8%25AE%25D8%25A9_%25D9%2585%25D9%2587%25D8%25B1%25D8%25AC.7z/file" },
+          { name: "ملفات نسخة مهرج", size: "3.31GB", link: "https://www.mediafire.com/file/omoec6nfo3orvp1/ملفات+نسخه+مهرج+اللشروحات+🤡.7z/file" }
+        ]
+      },
+      {
+        title: "Tenchu: Shadow Assassins",
+        tag: "تسلل • محاكي PSP • نسخة معدلة",
+        desc: "لعبة النينجا الشهيرة جاهزة للتشغيل على الأندرويد مع ملفات حفظ وتعديلات الأداء.",
+        image: "https://via.placeholder.com/400x240/101d2b/7dd3fc?text=TENCHU+MOD",
+        versions: [
+          { name: "النسخة الأصلية المضغوطة (ISO)", size: "720 MB", link: "https://mediafire.com" },
+          { name: "نسخة معدل الإطارات العالي (60FPS)", size: "735 MB", link: "https://mediafire.com" }
+        ]
+      },
+      {
+        title: "GTA San Andreas 6 — واقعية وسيارات وجرافيك عالي",
+        tag: "واقعية • سيارات • جرافيك عالي • GTA 6",
+        desc: "تنزيل نسخة جراند سان أندرس 6 بتفاصيل واقعية وسيارات معدلة وجرافيك عالي الجودة عبر تقسيم الملفات مع ملف الـ APK.",
+        image: "https://i.postimg.cc/VkY3hfb9/1797179655106.png",
+        isGta6Card: true,
+        versions: [
+          { name: "ملفات نسخه جراند 6", size: "3.5GB", link: "https://gofile.io/d/ed5ea394-5243-4dd1-8aa6-b87150cdd7ad" },
+          { name: "ملف APK", size: "", link: "https://gofile.io" }
+        ]
+      },
+      {
+        title: "قنوات مهرج للشروحات",
+        tag: "قنوات مهرج للشروحات",
+        desc: "تواصل وتابع جديد مهرج للشروحات عبر إنستقرام وواتساب.",
+        image: "https://via.placeholder.com/400x240/09111a/7dd3fc?text=MOHARJ+CHANNELS",
+        btnText: "قنوات مهرج للشروحات",
+        isChannelsCard: true,
+        channels: [
+          { name: "إنستقرام مهرج للشروحات", url: INSTAGRAM_LINK },
+          { name: "واتساب مهرج للشروحات", url: WHATSAPP_LINK }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("gamesGrid");
+
+    function renderGames(list) {
+      grid.innerHTML = "";
+      list.forEach((game) => {
+        const originalIndex = gamesData.indexOf(game);
+        const buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
+        const fitClass = game.isGta6Card ? " gta6-fit" : "";
+        grid.innerHTML += `
+          <div class="game-card">
+            <div class="game-thumb-box">
+              <img class="game-thumb${fitClass}" src="${game.image}" alt="${game.title}">
+            </div>
+            <div class="game-info">
+              <div>
+                <div class="game-tag">${game.tag}</div>
+                <div class="game-title">${game.title}</div>
+                <div class="game-desc">${game.desc}</div>
+              </div>
+              <button class="btn-open" onclick="openModal(${originalIndex})">${buttonLabel}</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterGames() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = gamesData.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
+      renderGames(filtered);
+    }
+
+    function openModal(index) {
+      const game = gamesData[index];
+      const modalImgEl = document.getElementById("modalImg");
+      modalImgEl.src = game.image;
+      modalImgEl.className = game.isGta6Card ? "modal-icon gta6-fit" : "modal-icon";
+      document.getElementById("modalTag").innerText = game.tag;
+      document.getElementById("modalTitle").innerText = game.title;
+      document.getElementById("modalDesc").innerText = game.desc;
+
+      const modalBody = document.getElementById("modalContentBody");
+
+      if (game.isChannelsCard) {
+        let buttonsHtml = `
+          <h3 style="font-size: 16px; color: var(--accent);">قنوات مهرج للشروحات</h3>
+          <div class="social-btns">
+        `;
+        game.channels.forEach(ch => {
+          buttonsHtml += `<a class="social-btn" href="${ch.url}" target="_blank" rel="noopener noreferrer">${ch.name}</a>`;
+        });
+        buttonsHtml += `</div>`;
+        modalBody.innerHTML = buttonsHtml;
+      } else {
+        let rowsHtml = "";
+        game.versions.forEach(v => {
+          rowsHtml += `
+            <tr>
+              <td><strong>${v.name}</strong></td>
+              <td>${v.size}</td>
+              <td><a class="dl-btn" href="${v.link}" target="_blank" rel="noopener noreferrer" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
+            </tr>
+          `;
+        });
+        modalBody.innerHTML = `
+          <h3 style="font-size: 16px; color: var(--accent);">⬇️ جميع النسخ والإصدارات المتاحة:</h3>
+          <table class="versions-table">
+            <thead>
+              <tr>
+                <th>النسخة / التعديل</th>
+                <th>الحجم</th>
+                <th>التحميل</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("gameModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("gameModal").classList.remove("active");
+    }
+
+    renderGames(gamesData);
   </script>
 </body>
 </html>
