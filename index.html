@@ -118,87 +118,6 @@
 
     /* الحاوية والشبكة */
     .container { max-width: 1100px; margin: 24px auto; padding: 0 15px; }
-
-    /* صندوق التحقق من الأكواد بنفس طابع الموقع */
-    .code-box {
-      background: linear-gradient(180deg, rgba(22, 40, 59, 0.92), var(--bg-card));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 24px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-    }
-    .code-box-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .code-box-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-    .code-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .code-form input {
-      flex: 1 1 220px;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
-    }
-    .code-form input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-    }
-    .btn-verify {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #06131f;
-      border: 1px solid rgba(125, 211, 252, 0.6);
-      padding: 10px 18px;
-      border-radius: 9px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn-verify:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
-    }
-    .btn-verify:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-    .code-status {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      display: none;
-    }
-    .code-status.ok {
-      display: block;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.55);
-      color: #a7f3d0;
-    }
-    .code-status.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.55);
-      color: #fecaca;
-    }
-
     .section-title {
       font-size: 19px;
       font-weight: 800;
@@ -222,9 +141,6 @@
       flex-direction: column;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-    }
-    .game-card.locked {
-      border-color: rgba(239, 68, 68, 0.35);
     }
     .game-card:hover {
       transform: translateY(-4px);
@@ -270,14 +186,7 @@
       box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-open.locked {
-      background: #1e293b;
-      color: #94a3b8;
-      border-color: #334155;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-    .btn-open:hover:not(.locked) {
+    .btn-open:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
     }
@@ -375,14 +284,6 @@
       font-size: 13px;
       box-shadow: 0 2px 12px rgba(56, 189, 248, 0.25);
     }
-    .dl-btn.locked {
-      background: #1e293b;
-      color: #64748b;
-      border-color: #334155;
-      box-shadow: none;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
 
     /* أزرار قنوات مهرج للشروحات (أزرق سماوي بلمعة هادئة) */
     .social-btns {
@@ -436,17 +337,6 @@
   </header>
 
   <div class="container">
-    <!-- التحقق من الأكواد -->
-    <div class="code-box">
-      <div class="code-box-title">🔐 تفعيل بطاقة التحميل</div>
-      <div class="code-box-sub">أدخل كود البطاقة لتفعيل الوصول إلى روابط التحميل داخل القائمة.</div>
-      <div class="code-form">
-        <input type="text" id="activationCodeInput" placeholder="اكتب كود التفعيل هنا..." autocomplete="off">
-        <button type="button" class="btn-verify" id="verifyCodeBtn">تفعيل</button>
-      </div>
-      <div id="codeStatusMsg" class="code-status"></div>
-    </div>
-
     <div class="section-title">🔥 مهرج للشروحات🤡 </div>
     <div class="games-grid" id="gamesGrid"></div>
   </div>
@@ -475,7 +365,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, get, update, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const firebaseConfig = {
       databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
@@ -509,71 +399,13 @@
     window.recordDownloadVisitor = function () {
       runTransaction(downloadsRef, (current) => (current || 0) + 1);
     };
-
-    // حالة فتح أو إغلاق التحميل
-    window.isUnlocked = false;
-
-    const codeInput = document.getElementById("activationCodeInput");
-    const verifyBtn = document.getElementById("verifyCodeBtn");
-    const statusMsg = document.getElementById("codeStatusMsg");
-
-    function showCodeStatus(text, isSuccess) {
-      statusMsg.textContent = text;
-      statusMsg.className = "code-status " + (isSuccess ? "ok" : "err");
-    }
-
-    verifyBtn.addEventListener("click", async () => {
-      const code = codeInput.value.trim();
-
-      if (!code) {
-        showCodeStatus("أدخل كود البطاقة أولاً.", false);
-        return;
-      }
-
-      verifyBtn.disabled = true;
-      verifyBtn.textContent = "جاري التحقق...";
-
-      try {
-        const snap = await get(ref(db, "codes/" + code));
-        if (!snap.exists()) {
-          showCodeStatus("الكود غير صحيح أو غير موجود.", false);
-          return;
-        }
-
-        const item = snap.val();
-        if (item.used === true) {
-          showCodeStatus("هذا الكود تم استخدامه مسبقاً.", false);
-          return;
-        }
-
-        if (item.expiresAt && Date.now() > Number(item.expiresAt)) {
-          showCodeStatus("انتهت صلاحية هذا الكود.", false);
-          return;
-        }
-
-        await update(ref(db, "codes/" + code), {
-          used: true,
-          usedAt: Date.now()
-        });
-
-        // تفعيل الوصول للتحميل وتحديث القائمة
-        window.isUnlocked = true;
-        showCodeStatus("تم تفعيل الكود بنجاح! تم فتح روابط التحميل في القائمة.", true);
-        renderGames(gamesData);
-      } catch (err) {
-        console.error(err);
-        showCodeStatus("تعذر التحقق من الكود، راجع الاتصال بقاعدة البيانات.", false);
-      } finally {
-        verifyBtn.disabled = false;
-        verifyBtn.textContent = "تفعيل";
-      }
-    });
   </script>
 
   <script>
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
 
+    // هنا تضع وتعدل ألعابك ونسخك بكل سهولة
     const gamesData = [
       {
         title: "GTA San Andreas النسخة السعودية",
@@ -622,23 +454,14 @@
 
     const grid = document.getElementById("gamesGrid");
 
-    window.renderGames = function(list) {
+    function renderGames(list) {
       grid.innerHTML = "";
-      const unlocked = window.isUnlocked;
-
       list.forEach((game) => {
         const originalIndex = gamesData.indexOf(game);
-        let buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
-        let lockClass = "";
-
-        if (!unlocked && !game.isChannelsCard) {
-          buttonLabel = "🔐 يتطلب التفعيل";
-          lockClass = " locked";
-        }
-
+        const buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
         const fitClass = game.isGta6Card ? " gta6-fit" : "";
         grid.innerHTML += `
-          <div class="game-card${lockClass}">
+          <div class="game-card">
             <div class="game-thumb-box">
               <img class="game-thumb${fitClass}" src="${game.image}" alt="${game.title}">
             </div>
@@ -648,7 +471,7 @@
                 <div class="game-title">${game.title}</div>
                 <div class="game-desc">${game.desc}</div>
               </div>
-              <button class="btn-open${lockClass}" onclick="openModal(${originalIndex})">${buttonLabel}</button>
+              <button class="btn-open" onclick="openModal(${originalIndex})">${buttonLabel}</button>
             </div>
           </div>
         `;
@@ -661,11 +484,7 @@
       renderGames(filtered);
     }
 
-    window.openModal = function(index) {
-      if (!window.isUnlocked && !gamesData[index].isChannelsCard) {
-        return;
-      }
-
+    function openModal(index) {
       const game = gamesData[index];
       const modalImgEl = document.getElementById("modalImg");
       modalImgEl.src = game.image;
@@ -715,7 +534,7 @@
       document.getElementById("gameModal").classList.add("active");
     }
 
-    window.closeModal = function() {
+    function closeModal() {
       document.getElementById("gameModal").classList.remove("active");
     }
 
