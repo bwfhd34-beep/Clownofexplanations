@@ -29,7 +29,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      max-width: 480px;
+      max-width: 520px;
       width: 100%;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
     }
@@ -47,8 +47,8 @@
       margin-bottom: 16px;
       outline: none;
     }
-    input:focus { border-color: var(--primary); }
-    button {
+    input:focus, select:focus { border-color: var(--primary); }
+    button.main-btn {
       width: 100%;
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #06131f;
@@ -59,29 +59,66 @@
       font-size: 15px;
       cursor: pointer;
     }
+    button.main-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     #msg { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 700; display: none; }
     .msg-ok { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); color: #a7f3d0; }
     .msg-err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca; }
-    .generated-code {
+
+    .codes-list {
       margin-top: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .code-item {
       background: #060d14;
-      padding: 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .code-text {
       font-family: monospace;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--primary);
-      display: none;
+      font-weight: 700;
       word-break: break-all;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #13283d;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #06131f;
+    }
+    .copy-btn.copied {
+      background: #10b981;
+      border-color: #10b981;
+      color: #06131f;
     }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <h2>🔐 إنشاء كود تفعيل جديد</h2>
-    <p>قم بتعبئة البيانات لتوليد كود وحفظه مباشرة في قاعدة البيانات.</p>
+    <h2>🔐 إنشاء 10 أكواد تفعيل</h2>
+    <p>قم بتعبئة البيانات لتوليد 10 أكواد مختلفة وحفظها مباشرة في قاعدة البيانات.</p>
 
     <label for="codeLabel">اسم أو وصف الكود</label>
     <input type="text" id="codeLabel" placeholder="مثال: نسخة GTA السعودية" autocomplete="off">
@@ -89,7 +126,7 @@
     <label for="downloadUrl">رابط التحميل</label>
     <input type="url" id="downloadUrl" placeholder="https://www.mediafire.com/file/...">
 
-    <label for="expiry">صلاحية الكود</label>
+    <label for="expiry">صلاحية الأكواد</label>
     <select id="expiry">
       <option value="0">بدون تاريخ انتهاء</option>
       <option value="86400000">صالح لمدة 24 ساعة</option>
@@ -97,10 +134,10 @@
       <option value="2592000000">صالح لمدة 30 يوم</option>
     </select>
 
-    <button type="button" id="generateBtn">توليد وحفظ الكود</button>
+    <button type="button" id="generateBtn" class="main-btn">توليد وحفظ 10 أكواد</button>
 
     <div id="msg"></div>
-    <div id="generatedCode" class="generated-code"></div>
+    <div id="codesList" class="codes-list"></div>
   </div>
 
   <script type="module">
@@ -119,7 +156,7 @@
     const expirySelect = document.getElementById("expiry");
     const btn = document.getElementById("generateBtn");
     const msg = document.getElementById("msg");
-    const codeBox = document.getElementById("generatedCode");
+    const codesList = document.getElementById("codesList");
 
     function createRandomCode() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -130,6 +167,68 @@
       return res;
     }
 
+    function generateUniqueBatch(count = 10) {
+      const uniqueCodes = new Set();
+      while (uniqueCodes.size < count) {
+        uniqueCodes.add(createRandomCode());
+      }
+      return Array.from(uniqueCodes);
+    }
+
+    async function copyTextToClipboard(text, buttonEl) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = text;
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.focus();
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+
+        const oldText = buttonEl.textContent;
+        buttonEl.textContent = "تم النسخ ✓";
+        buttonEl.classList.add("copied");
+        setTimeout(() => {
+          buttonEl.textContent = oldText;
+          buttonEl.classList.remove("copied");
+        }, 1500);
+      } catch (e) {
+        buttonEl.textContent = "تعذر النسخ";
+        setTimeout(() => {
+          buttonEl.textContent = "نسخ";
+        }, 1500);
+      }
+    }
+
+    function renderCodes(codes) {
+      codesList.innerHTML = "";
+      codes.forEach((code) => {
+        const row = document.createElement("div");
+        row.className = "code-item";
+
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "code-text";
+        codeSpan.textContent = code;
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-btn";
+        copyBtn.textContent = "نسخ";
+        copyBtn.addEventListener("click", () => copyTextToClipboard(code, copyBtn));
+
+        row.appendChild(codeSpan);
+        row.appendChild(copyBtn);
+        codesList.appendChild(row);
+      });
+      codesList.style.display = "flex";
+    }
+
     btn.addEventListener("click", async () => {
       const label = labelInput.value.trim();
       const url = urlInput.value.trim();
@@ -137,43 +236,48 @@
       if (!label || !url) {
         msg.textContent = "يرجى إدخال اسم الكود ورابط التحميل.";
         msg.className = "msg-err";
-        codeBox.style.display = "none";
+        codesList.style.display = "none";
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "جاري الحفظ...";
+      btn.textContent = "جاري توليد وحفظ 10 أكواد...";
       msg.className = "";
       msg.textContent = "";
+      codesList.style.display = "none";
 
-      const code = createRandomCode();
+      const batchCodes = generateUniqueBatch(10);
       const expiryVal = Number(expirySelect.value);
-      const expiresAt = expiryVal > 0 ? Date.now() + expiryVal : null;
+      const now = Date.now();
+      const expiresAt = expiryVal > 0 ? now + expiryVal : null;
 
       try {
-        await set(ref(db, "codes/" + code), {
-          label: label,
-          downloadUrl: url,
-          createdAt: Date.now(),
-          expiresAt: expiresAt,
-          used: false
-        });
+        await Promise.all(
+          batchCodes.map((code) =>
+            set(ref(db, "codes/" + code), {
+              label: label,
+              downloadUrl: url,
+              createdAt: now,
+              expiresAt: expiresAt,
+              used: false
+            })
+          )
+        );
 
-        msg.textContent = "تم إنشاء الكود وحفظه بنجاح!";
+        msg.textContent = "تم إنشاء وحفظ 10 أكواد بنجاح!";
         msg.className = "msg-ok";
+        renderCodes(batchCodes);
 
-        codeBox.textContent = code;
-        codeBox.style.display = "block";
         labelInput.value = "";
         urlInput.value = "";
       } catch (err) {
         console.error(err);
         msg.textContent = "حدث خطأ أثناء الاتصال بقاعدة البيانات.";
         msg.className = "msg-err";
-        codeBox.style.display = "none";
+        codesList.style.display = "none";
       } finally {
         btn.disabled = false;
-        btn.textContent = "توليد وحفظ الكود";
+        btn.textContent = "توليد وحفظ 10 أكواد";
       }
     });
   </script>
