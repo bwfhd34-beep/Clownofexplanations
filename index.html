@@ -345,7 +345,7 @@
         image: "https://via.placeholder.com/400x240/151921/e50914?text=GTA+SA+6",
         versions: [
           { name: "الملف الأول", size: "", link: "https://mediafire.com" },
-          { name: "الملف الثاني", size: "", link: "https://drive.google.com/uc?export=download&id=1EoMnC7wfsaSRz3MsoL7Ypn62E-ERTBAn" },
+          { name: "الملف الثاني", size: "", link: "https://www.mediafire.com" },
           { name: "الملف الثالث", size: "", link: "https://mediafire.com" },
           { name: "الملف الرابع", size: "", link: "https://mediafire.com" },
           { name: "ملف APK", size: "", link: "https://mediafire.com" }
@@ -366,14 +366,6 @@
     ];
 
     const grid = document.getElementById("gamesGrid");
-
-    function getChromeDownloadHref(url) {
-      if (!url || url === "#") return url;
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      if (!isAndroid) return url;
-      const withoutProtocol = url.replace(/^https?:\/\//i, "");
-      return `intent://${withoutProtocol}#Intent;scheme=https;package=com.android.chrome;end`;
-    }
 
     function renderGames(list) {
       grid.innerHTML = "";
@@ -424,12 +416,11 @@
       } else {
         let rowsHtml = "";
         game.versions.forEach(v => {
-          const chromeHref = getChromeDownloadHref(v.link);
           rowsHtml += `
             <tr>
               <td><strong>${v.name}</strong></td>
               <td>${v.size}</td>
-              <td><a class="dl-btn" href="${chromeHref}" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
+              <td><a class="dl-btn" href="${v.link}" target="_blank" rel="noopener noreferrer" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
             </tr>
           `;
         });
