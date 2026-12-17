@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>طلب النسخة وتفعيل الكود</title>
+  <title>المتجر والنسخ - تفعيل الأكواد</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,43 +12,56 @@
     body {
       margin: 0;
       padding: 20px;
-      background: #0f172a;
+      background: #0b1120;
       color: #f8fafc;
       line-height: 1.6;
     }
     .container {
-      max-width: 720px;
+      max-width: 960px;
       margin: 0 auto;
     }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
     }
-    h1, h2, h3 {
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      color: #ffffff;
+    }
+    .header p {
+      margin: 0;
+      color: #94a3b8;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2, h3 {
       margin-top: 0;
       color: #ffffff;
     }
     .muted {
       color: #94a3b8;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 600;
+    .code-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
     input[type="text"] {
-      width: 100%;
+      flex: 1 1 240px;
       padding: 12px 14px;
       border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
+      border: 1px solid #374151;
+      background: #0b1120;
       color: #ffffff;
       font-size: 1rem;
-      margin-bottom: 12px;
     }
     button, .btn-link {
       display: inline-block;
@@ -76,18 +89,6 @@
       background: #0284c7;
       color: #ffffff;
     }
-    .buy-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .buy-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
-    }
     .status-box {
       margin-top: 12px;
       padding: 12px 14px;
@@ -111,43 +112,94 @@
       display: none;
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid #334155;
+      border-top: 1px solid #1f2937;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .item-box {
+      background: #0b1120;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="card">
-      <h1>تفعيل كود النسخة</h1>
-      <p class="muted">أدخل كود التفعيل الخاص بك للتحقق من صلاحيته والوصول إلى رابط التحميل.</p>
+    <div class="header">
+      <h1>قائمة النسخ وتفعيل الأكواد</h1>
+      <p>استعرض النسخ المتاحة، اطلب نسختك، أو فعّل كودك للوصول للتحميل</p>
+    </div>
 
-      <label for="codeInput">كود التفعيل</label>
-      <input type="text" id="codeInput" placeholder="اكتب الكود هنا..." autocomplete="off">
-      <button type="button" class="btn-primary" id="verifyBtn">تحقق من الكود</button>
+    <!-- قسم التحقق من الكود -->
+    <div class="card">
+      <h2>تفعيل كود النسخة</h2>
+      <p class="muted">أدخل كود التفعيل للتحقق من صلاحيته وفتح رابط التحميل الخاص بك.</p>
+
+      <div class="code-row">
+        <input type="text" id="codeInput" placeholder="أدخل كود التفعيل هنا..." autocomplete="off">
+        <button type="button" class="btn-primary" id="verifyBtn">تحقق من الكود</button>
+      </div>
 
       <div id="statusMsg" class="status-box"></div>
 
       <div id="downloadArea" class="download-area">
-        <p>تم تفعيل الكود بنجاح! يمكنك المتابعة من هنا:</p>
+        <p>تم تفعيل الكود بنجاح! رابط التحميل جاهز:</p>
         <a id="downloadLink" class="btn-link btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">فتح رابط التحميل</a>
       </div>
     </div>
 
+    <!-- قسم عرض النسخ والألعاب وطلب الشراء -->
     <div class="card">
-      <h2>طلب وشراء النسخة</h2>
-      <p class="muted">إذا لم يكن لديك كود تفعيل بعد، يمكنك التواصل مباشرة عبر إحدى القنوات التالية:</p>
+      <h2>النسخ المتاحة</h2>
+      <p class="muted">اختر النسخة المطلوبة وتواصل مباشرة لإتمام الطلب واستلام كود التفعيل.</p>
 
-      <div class="buy-grid">
-        <div class="buy-box">
-          <h3>الشراء عبر واتساب</h3>
-          <p class="muted">تواصل مباشرة لطلب النسخة واستلام الكود.</p>
-          <a class="btn-link btn-whatsapp" href="https://wa.me/966500000000" target="_blank" rel="noopener noreferrer">تواصل واتساب</a>
+      <div class="grid">
+        <div class="item-box">
+          <div>
+            <span class="badge">نسخة مميزة</span>
+            <h3>نسخة الجوال الكاملة</h3>
+            <p class="muted">نسخة جاهزة ومعدلة مع دعم كامل وسريع.</p>
+          </div>
+          <div class="actions">
+            <a class="btn-link btn-whatsapp" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9" target="_blank" rel="noopener noreferrer">طلب عبر واتساب</a>
+            <a class="btn-link btn-telegram" href="https://t.me/username" target="_blank" rel="noopener noreferrer">تليجرام</a>
+          </div>
         </div>
 
-        <div class="buy-box">
-          <h3>الشراء عبر تليجرام</h3>
-          <p class="muted">راسلنا على تليجرام لإتمام الطلب بسرعة.</p>
-          <a class="btn-link btn-telegram" href="https://t.me/username" target="_blank" rel="noopener noreferrer">تواصل تليجرام</a>
+        <div class="item-box">
+          <div>
+            <span class="badge">إضافات ومودات</span>
+            <h3>حزمة الإضافات والمجسمات</h3>
+            <p class="muted">إضافات وتعديلات جاهزة للتركيب والاستخدام.</p>
+          </div>
+          <div class="actions">
+            <a class="btn-link btn-whatsapp" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer">طلب عبر واتساب</a>
+            <a class="btn-link btn-telegram" href="https://t.me/username" target="_blank" rel="noopener noreferrer">تليجرام</a>
+          </div>
         </div>
       </div>
     </div>
