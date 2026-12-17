@@ -165,6 +165,10 @@
       transform: scale(1.16);
       transform-origin: center;
     }
+    .game-thumb.gta6-fit {
+      transform: scale(1.38);
+      background: #ffffff;
+    }
     .game-info { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .game-tag { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
     .game-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
@@ -249,6 +253,10 @@
       object-fit: cover;
       transform: scale(1.16);
       transform-origin: center;
+    }
+    .modal-icon.gta6-fit {
+      transform: scale(1.38);
+      background: #ffffff;
     }
     .versions-table {
       width: 100%;
@@ -424,6 +432,7 @@
         tag: "واقعية • سيارات • جرافيك عالي • GTA 6",
         desc: "تنزيل نسخة جراند سان أندرس 6 بتفاصيل واقعية وسيارات معدلة وجرافيك عالي الجودة عبر تقسيم الملفات مع ملف الـ APK.",
         image: "https://i.postimg.cc/VkY3hfb9/1797179655106.png",
+        isGta6Card: true,
         versions: [
           { name: "ملفات نسخه جراند 6", size: "3.5GB", link: "https://gofile.io/d/ed5ea394-5243-4dd1-8aa6-b87150cdd7ad" },
           { name: "ملف APK", size: "", link: "https://gofile.io" }
@@ -450,10 +459,11 @@
       list.forEach((game) => {
         const originalIndex = gamesData.indexOf(game);
         const buttonLabel = game.btnText || "عرض النسخ والتحميل ⬇️";
+        const fitClass = game.isGta6Card ? " gta6-fit" : "";
         grid.innerHTML += `
           <div class="game-card">
             <div class="game-thumb-box">
-              <img class="game-thumb" src="${game.image}" alt="${game.title}">
+              <img class="game-thumb${fitClass}" src="${game.image}" alt="${game.title}">
             </div>
             <div class="game-info">
               <div>
@@ -476,7 +486,9 @@
 
     function openModal(index) {
       const game = gamesData[index];
-      document.getElementById("modalImg").src = game.image;
+      const modalImgEl = document.getElementById("modalImg");
+      modalImgEl.src = game.image;
+      modalImgEl.className = game.isGta6Card ? "modal-icon gta6-fit" : "modal-icon";
       document.getElementById("modalTag").innerText = game.tag;
       document.getElementById("modalTitle").innerText = game.title;
       document.getElementById("modalDesc").innerText = game.desc;
