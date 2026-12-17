@@ -367,6 +367,14 @@
 
     const grid = document.getElementById("gamesGrid");
 
+    function getChromeDownloadHref(url) {
+      if (!url || url === "#") return url;
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (!isAndroid) return url;
+      const withoutProtocol = url.replace(/^https?:\/\//i, "");
+      return `intent://${withoutProtocol}#Intent;scheme=https;package=com.android.chrome;end`;
+    }
+
     function renderGames(list) {
       grid.innerHTML = "";
       list.forEach((game) => {
@@ -416,11 +424,12 @@
       } else {
         let rowsHtml = "";
         game.versions.forEach(v => {
+          const chromeHref = getChromeDownloadHref(v.link);
           rowsHtml += `
             <tr>
               <td><strong>${v.name}</strong></td>
               <td>${v.size}</td>
-              <td><a class="dl-btn" href="${v.link}" target="_blank" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
+              <td><a class="dl-btn" href="${chromeHref}" onclick="recordDownloadVisitor()">تحميل ⬇️</a></td>
             </tr>
           `;
         });
