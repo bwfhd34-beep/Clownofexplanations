@@ -275,7 +275,7 @@
       <div class="logo">🎮 <span>Black WAD</span> | مهرج للشروحات </div>
       <a class="tg-link" href="https://t.me/+IPqKzT6xsoE3YWM0" target="_blank" rel="noopener noreferrer">تليجرام</a>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو نسخة..." onkeyup="filterGames()">
+        <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو نسخة..." oninput="filterGames()">
       </div>
     </div>
   </header>
@@ -304,7 +304,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, runTransaction, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, query, orderByChild, runTransaction, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const firebaseConfig = {
       databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
@@ -319,6 +319,7 @@
     const downloadsRef = ref(db, "stats/downloads");
     const noticeRef = ref(db, "siteNotice");
     const cardsRef = ref(db, "cards");
+    const orderedCardsQuery = query(cardsRef, orderByChild("order"));
 
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
@@ -477,20 +478,40 @@
       }
     });
 
+    function normalizeOrder(val) {
+      if (typeof val === "number" && Number.isFinite(val)) return val;
+      const n = Number(val);
+      return Number.isFinite(n) ? n : 9999;
+    }
+
     let seededOnce = false;
-    onValue(cardsRef, async (s) => {
-      const val = s.val();
-      let list = defaultCards;
-      if (!val && !seededOnce) {
+    onValue(orderedCardsQuery, async (snapshot) => {
+      const orderedList = [];
+      snapshot.forEach((child) => {
+        const card = child.val() || {};
+        orderedList.push({
+          ...card,
+          id: card.id || child.key,
+          order: normalizeOrder(card.order)
+        });
+      });
+
+      if (!orderedList.length && !seededOnce) {
         seededOnce = true;
         const map = {};
-        defaultCards.forEach(c => { map[c.id] = c; });
+        defaultCards.forEach((c) => { map[c.id] = c; });
         await set(cardsRef, map);
-        list = defaultCards;
-      } else if (val) {
-        list = Object.values(val);
+        window.gamesData = [...defaultCards];
+      } else if (orderedList.length) {
+        window.gamesData = orderedList.sort((a, b) => {
+          const diff = normalizeOrder(a.order) - normalizeOrder(b.order);
+          if (diff !== 0) return diff;
+          return String(a.id).localeCompare(String(b.id));
+        });
+      } else {
+        window.gamesData = [...defaultCards];
       }
-      window.gamesData = [...list].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+
       window.filterGames();
     });
   </script>
