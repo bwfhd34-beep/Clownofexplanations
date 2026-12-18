@@ -52,19 +52,19 @@
     .sub { font-size: 13px; color: var(--text-muted); margin: 4px 0 18px; }
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .stat-box {
       background: var(--bg-box);
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 14px 10px;
+      padding: 12px 8px;
       text-align: center;
     }
-    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 800; }
-    .stat-value { font-size: 30px; font-weight: 900; color: var(--primary); line-height: 1.2; margin-top: 4px; }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 800; }
+    .stat-value { font-size: 26px; font-weight: 900; color: var(--primary); line-height: 1.2; margin-top: 4px; }
 
     .panel {
       background: var(--bg-box);
@@ -112,11 +112,7 @@
       padding: 11px;
       margin-bottom: 10px;
     }
-    .upload-top {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .upload-top { display: flex; gap: 8px; align-items: center; }
     .upload-preview {
       width: 84px;
       height: 50px;
@@ -126,12 +122,7 @@
       display: none;
       flex-shrink: 0;
     }
-    .upload-status {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 6px;
-      font-weight: 700;
-    }
+    .upload-status { font-size: 12px; color: var(--text-muted); margin-top: 6px; font-weight: 700; }
 
     .btn {
       width: 100%;
@@ -164,11 +155,7 @@
       padding: 10px;
       margin-bottom: 10px;
     }
-    .version-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 8px;
-    }
+    .version-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 8px; }
     .version-grid input { margin-bottom: 6px; }
 
     .card-item {
@@ -182,8 +169,10 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 10px;
     }
+    .card-head-left { display: flex; gap: 10px; align-items: center; min-width: 0; }
     .card-head img {
       width: 68px;
       height: 44px;
@@ -195,12 +184,20 @@
     .card-title { font-size: 14px; font-weight: 900; }
     .card-tag { font-size: 11px; color: var(--text-muted); }
 
-    .status-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
+    .order-btns { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+    .order-btn {
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-box);
+      color: var(--shine);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
     }
+    .order-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .status-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
     .pill {
       border: 1px solid var(--border);
       background: var(--bg-box);
@@ -215,20 +212,8 @@
     .pill.active-err { background: rgba(239, 68, 68, 0.22); border-color: var(--err); color: #fca5a5; }
     .pill.active-warn { background: rgba(245, 158, 11, 0.22); border-color: var(--warn); color: #fde68a; }
 
-    .ver-manage {
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      margin-top: 6px;
-    }
-    .ver-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
+    .ver-manage { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; }
+    .ver-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; margin-bottom: 6px; }
     .mini-btns { display: flex; gap: 4px; }
     .mini-btn {
       padding: 3px 7px;
@@ -265,19 +250,24 @@
     <div class="top-center">
       <div class="badge">🔒 لوحة كشف الجمهور الخاصة</div>
       <h1>Black WAD | مهرج للشروحات</h1>
-      <p class="sub">إدارة البطاقات، حالة الأزرار، والتنبيهات مباشرة</p>
+      <p class="sub">إدارة البطاقات، ترتيبها، حالة الأزرار، والتنبيهات مباشرة</p>
     </div>
 
     <div class="stats-grid">
       <div class="stat-box">
-        <div class="stat-label">👥 إجمالي الزوار</div>
-        <div class="stat-value" id="liveVisits">0</div>
+        <div class="stat-label">👤 أجهزة فريدة</div>
+        <div class="stat-value" id="liveUniqueVisits">0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">⬇️ تحميل الملفات</div>
+        <div class="stat-label">⬇️ محمّلون فريدون</div>
+        <div class="stat-value" id="liveUniqueDownloads">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 إجمالي الضغطات</div>
         <div class="stat-value" id="liveDownloads">0</div>
       </div>
     </div>
+    <button class="btn btn-ghost" type="button" id="syncUniqueStatsBtn">🔄 مزامنة العدادات من سجل الأجهزة</button>
 
     <!-- إدارة رسائل وتنبيهات الموقع -->
     <div class="panel">
@@ -294,7 +284,7 @@
       <div class="notice-preview" id="noticePreview">لا توجد رسالة نشطة حالياً</div>
     </div>
 
-    <!-- إضافة أو تعديل بطاقة (بدون أسعار) -->
+    <!-- إضافة أو تعديل بطاقة -->
     <div class="panel">
       <div class="panel-title">
         <span id="formTitle">➕ إضافة بطاقة جديدة</span>
@@ -303,8 +293,8 @@
 
       <input type="text" id="cardTitle" placeholder="اسم النسخة / البطاقة (مثال: GTA San Andreas السعودية)">
       <input type="text" id="cardTag" placeholder="التصنيف (مثال: أكشن • عالم مفتوح • v2.10)">
+      <input type="number" id="cardOrder" placeholder="ترتيب البطاقة في الموقع (0 = الأولى)" min="0" step="1">
 
-      <!-- اختيار من المعرض + قص تلقائي + تحويل لرابط -->
       <div class="upload-box">
         <input type="file" id="galleryFileInput" accept="image/*" style="display:none;">
         <input type="hidden" id="cardImage">
@@ -334,7 +324,7 @@
       <button class="btn btn-primary" id="saveCardBtn">💾 حفظ البطاقة في الموقع</button>
     </div>
 
-    <!-- قائمة البطاقات والتحكم بحالتها -->
+    <!-- قائمة البطاقات والتحكم بحالتها وترتيبها -->
     <div class="panel">
       <div class="panel-title">
         <span>🗂️ البطاقات المنشورة</span>
@@ -350,14 +340,12 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, onValue, set, remove, get, runTransaction, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    // إعدادات Firebase
     const firebaseConfig = {
       databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
     };
 
-    // إعدادات Cloudinary (اختياري لرفع الصور كروابط خارجية؛ إذا تُركت فارغة يُستخدم الضغط المحلي السريع)
     const CLOUDINARY_CLOUD_NAME = "";
     const CLOUDINARY_UPLOAD_PRESET = "";
 
@@ -365,7 +353,10 @@
     const db = getDatabase(app);
 
     const visitsRef = ref(db, "stats/visits");
+    const uniqueVisitsRef = ref(db, "stats/uniqueVisits");
+    const uniqueDownloadsRef = ref(db, "stats/uniqueDownloads");
     const downloadsRef = ref(db, "stats/downloads");
+    const visitorsRef = ref(db, "visitors");
     const noticeRef = ref(db, "siteNotice");
     const cardsRef = ref(db, "cards");
 
@@ -386,6 +377,66 @@
       window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
+    async function getDeviceId() {
+      const cookieName = "bw_dev_id=";
+      const fromCookie = document.cookie.split("; ").find(r => r.startsWith(cookieName))?.split("=")[1];
+      let id = localStorage.getItem("bw_dev_id") || fromCookie;
+
+      if (!id) {
+        const raw = [
+          navigator.userAgent || "",
+          navigator.language || "",
+          navigator.platform || "",
+          screen.width + "x" + screen.height + "x" + screen.colorDepth,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          crypto.randomUUID ? crypto.randomUUID() : String(Math.random())
+        ].join("|");
+
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+        id = "dev_" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 28);
+      }
+
+      localStorage.setItem("bw_dev_id", id);
+      document.cookie = `bw_dev_id=${id}; max-age=31536000; path=/; SameSite=Lax`;
+      return id;
+    }
+
+    window.registerUniqueVisit = async function () {
+      const devId = await getDeviceId();
+      const vRef = ref(db, `visitors/${devId}`);
+      const snap = await get(vRef);
+      const now = Date.now();
+
+      if (!snap.exists()) {
+        await set(vRef, { firstSeen: now, lastSeen: now, downloaded: false });
+        await runTransaction(uniqueVisitsRef, (n) => (n || 0) + 1);
+        await runTransaction(visitsRef, (n) => (n || 0) + 1);
+      } else {
+        await set(ref(db, `visitors/${devId}/lastSeen`), now);
+      }
+    };
+
+    window.registerUniqueDownload = async function (cardId = "") {
+      const devId = await getDeviceId();
+      const vRef = ref(db, `visitors/${devId}`);
+      const snap = await get(vRef);
+      const now = Date.now();
+
+      await runTransaction(downloadsRef, (n) => (n || 0) + 1);
+
+      if (!snap.exists() || !snap.val()?.downloaded) {
+        await set(vRef, {
+          ...(snap.val() || { firstSeen: now }),
+          lastSeen: now,
+          downloaded: true,
+          lastCard: cardId
+        });
+        await runTransaction(uniqueDownloadsRef, (n) => (n || 0) + 1);
+      } else {
+        await set(ref(db, `visitors/${devId}/lastSeen`), now);
+      }
+    };
+
     function setPreviewImage(src) {
       cardImageInput.value = src || "";
       if (src) {
@@ -397,7 +448,6 @@
       }
     }
 
-    // قص الصورة تلقائياً لمقاس البطاقة (800x480) بدون تشويه
     function cropToCardCanvas(file, targetW = 800, targetH = 480) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -434,7 +484,6 @@
     galleryInput.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-
       try {
         uploadStatus.textContent = "⏳ جاري قص الصورة بالمقاس المطلوب...";
         const canvas = await cropToCardCanvas(file, 800, 480);
@@ -452,16 +501,14 @@
           });
           const data = await resp.json();
           if (!data.secure_url) throw new Error("فشل رفع الصورة");
-
           setPreviewImage(data.secure_url);
           uploadStatus.textContent = "✅ تم القص والرفع وتحويلها لرابط جاهز";
         } else {
-          // بديل سريع بدون حساب خارجي (مضغوط داخل اللوحة)
           const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
           setPreviewImage(dataUrl);
           uploadStatus.textContent = "✅ تم القص والتحويل تلقائياً (وضع محلي مضغوط)";
         }
-      } catch (err) {
+      } catch {
         uploadStatus.textContent = "❌ تعذر معالجة الصورة، جرّب صورة أخرى";
       }
     });
@@ -489,6 +536,7 @@
       document.getElementById("cancelEditBtn").style.display = "none";
       document.getElementById("cardTitle").value = "";
       document.getElementById("cardTag").value = "";
+      document.getElementById("cardOrder").value = String(currentCards.length);
       document.getElementById("cardDesc").value = "";
       document.getElementById("cardStatus").value = "active";
       setPreviewImage("");
@@ -501,23 +549,29 @@
     document.getElementById("addVersionFieldBtn").addEventListener("click", () => addVersionInputRow());
     document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
 
-    // عدادات الإحصائيات
-    onValue(visitsRef, (s) => { document.getElementById("liveVisits").textContent = s.val() || 0; });
+    onValue(uniqueVisitsRef, (s) => { document.getElementById("liveUniqueVisits").textContent = s.val() || 0; });
+    onValue(uniqueDownloadsRef, (s) => { document.getElementById("liveUniqueDownloads").textContent = s.val() || 0; });
     onValue(downloadsRef, (s) => { document.getElementById("liveDownloads").textContent = s.val() || 0; });
 
-    // التنبيه العام
+    document.getElementById("syncUniqueStatsBtn").addEventListener("click", async () => {
+      const snap = await get(visitorsRef);
+      const list = snap.val() ? Object.values(snap.val()) : [];
+      const uniqueCount = list.length;
+      const uniqueDlCount = list.filter(v => v && v.downloaded).length;
+      await set(uniqueVisitsRef, uniqueCount);
+      await set(visitsRef, uniqueCount);
+      await set(uniqueDownloadsRef, uniqueDlCount);
+      showToast("تمت مزامنة الأرقام بدون تكرار");
+    });
+
     onValue(noticeRef, (s) => {
       const data = s.val() || { text: "", enabled: false };
       document.getElementById("noticeInput").value = data.text || "";
       document.getElementById("noticeEnabled").checked = !!data.enabled;
       const prev = document.getElementById("noticePreview");
-      if (data.text && data.enabled) {
-        prev.textContent = "نشط الآن: " + data.text;
-      } else if (data.text) {
-        prev.textContent = "محفوظ (معطّل): " + data.text;
-      } else {
-        prev.textContent = "لا توجد رسالة نشطة حالياً";
-      }
+      if (data.text && data.enabled) prev.textContent = "نشط الآن: " + data.text;
+      else if (data.text) prev.textContent = "محفوظ (معطّل): " + data.text;
+      else prev.textContent = "لا توجد رسالة نشطة حالياً";
     });
 
     document.getElementById("saveNoticeBtn").addEventListener("click", async () => {
@@ -538,18 +592,15 @@
       showToast("تم حذف الرسالة");
     });
 
-    // حفظ بطاقة جديدة أو تعديل موجودة
     document.getElementById("saveCardBtn").addEventListener("click", async () => {
       const title = document.getElementById("cardTitle").value.trim();
       const tag = document.getElementById("cardTag").value.trim();
+      const orderRaw = document.getElementById("cardOrder").value;
       const image = cardImageInput.value.trim() || "https://via.placeholder.com/800x480/101d2b/7dd3fc?text=BLACK+WAD";
       const desc = document.getElementById("cardDesc").value.trim();
       const status = document.getElementById("cardStatus").value;
 
-      if (!title) {
-        showToast("اكتب اسم البطاقة أولاً");
-        return;
-      }
+      if (!title) { showToast("اكتب اسم البطاقة أولاً"); return; }
 
       const rows = [...document.querySelectorAll("#versionInputsList .version-grid")];
       const versions = rows.map(r => ({
@@ -561,11 +612,13 @@
 
       const id = editingCardId || ("card_" + Date.now());
       const existing = currentCards.find(c => c.id === id);
+      const order = orderRaw !== "" ? Number(orderRaw) : (existing?.order ?? currentCards.length);
 
-      const payload = {
+      await set(ref(db, `cards/${id}`), {
         id,
         title,
         tag: tag || "نسخة معدلة",
+        order,
         image,
         desc,
         status,
@@ -573,22 +626,22 @@
         isChannelsCard: existing ? !!existing.isChannelsCard : false,
         channels: existing?.channels || null,
         versions
-      };
+      });
 
-      await set(ref(db, `cards/${id}`), payload);
       showToast(editingCardId ? "تم تحديث البطاقة" : "تمت إضافة البطاقة");
       resetForm();
     });
 
-    // عرض البطاقات والتحكم بحالتها
     onValue(cardsRef, (snapshot) => {
       const val = snapshot.val();
-      currentCards = val ? Object.values(val) : [];
+      const rawCards = val ? Object.values(val) : [];
+      currentCards = rawCards.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+
       document.getElementById("cardsCount").textContent = currentCards.length;
       const list = document.getElementById("cardsList");
       list.innerHTML = "";
 
-      currentCards.forEach((card) => {
+      currentCards.forEach((card, index) => {
         const st = card.status || "active";
         const versions = Array.isArray(card.versions) ? card.versions : [];
         const verHtml = versions.map((v, idx) => {
@@ -610,10 +663,16 @@
         item.className = "card-item";
         item.innerHTML = `
           <div class="card-head">
-            <img src="${card.image}" alt="${card.title}">
-            <div>
-              <div class="card-title">${card.title}</div>
-              <div class="card-tag">${card.tag || ""}</div>
+            <div class="card-head-left">
+              <img src="${card.image}" alt="${card.title}">
+              <div>
+                <div class="card-title">#${index + 1} • ${card.title}</div>
+                <div class="card-tag">${card.tag || ""}</div>
+              </div>
+            </div>
+            <div class="order-btns">
+              <button class="order-btn" ${index === 0 ? "disabled" : ""} onclick="moveCard('${card.id}', -1)">⬆️ أعلى</button>
+              <button class="order-btn" ${index === currentCards.length - 1 ? "disabled" : ""} onclick="moveCard('${card.id}', 1)">⬇️ أسفل</button>
             </div>
           </div>
           <div class="status-pills">
@@ -631,20 +690,26 @@
       });
     });
 
-    window.setCardStatus = async (id, status) => {
-      await set(ref(db, `cards/${id}/status`), status);
-      showToast("تم تحديث حالة البطاقة");
+    window.moveCard = async (id, direction) => {
+      const idx = currentCards.findIndex(c => c.id === id);
+      const targetIdx = idx + direction;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= currentCards.length) return;
+
+      const copy = [...currentCards];
+      const [moved] = copy.splice(idx, 1);
+      copy.splice(targetIdx, 0, moved);
+
+      const updates = {};
+      copy.forEach((c, i) => {
+        updates[`cards/${c.id}/order`] = i;
+      });
+      await update(ref(db), updates);
+      showToast("تم تحديث ترتيب البطاقات");
     };
 
-    window.setVersionStatus = async (id, idx, status) => {
-      await set(ref(db, `cards/${id}/versions/${idx}/status`), status);
-      showToast("تم تحديث حالة الزر");
-    };
-
-    window.deleteCard = async (id) => {
-      await remove(ref(db, `cards/${id}`));
-      showToast("تم حذف البطاقة");
-    };
+    window.setCardStatus = async (id, status) => { await set(ref(db, `cards/${id}/status`), status); showToast("تم تحديث حالة البطاقة"); };
+    window.setVersionStatus = async (id, idx, status) => { await set(ref(db, `cards/${id}/versions/${idx}/status`), status); showToast("تم تحديث حالة الزر"); };
+    window.deleteCard = async (id) => { await remove(ref(db, `cards/${id}`)); showToast("تم حذف البطاقة"); };
 
     window.editCard = (id) => {
       const card = currentCards.find(c => c.id === id);
@@ -654,6 +719,7 @@
       document.getElementById("cancelEditBtn").style.display = "inline-block";
       document.getElementById("cardTitle").value = card.title || "";
       document.getElementById("cardTag").value = card.tag || "";
+      document.getElementById("cardOrder").value = String(card.order ?? 0);
       document.getElementById("cardDesc").value = card.desc || "";
       document.getElementById("cardStatus").value = card.status || "active";
       setPreviewImage(card.image || "");
