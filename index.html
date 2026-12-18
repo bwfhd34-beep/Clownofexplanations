@@ -304,7 +304,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, runTransaction, onValue, set } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, runTransaction, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const firebaseConfig = {
       databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
@@ -314,6 +314,8 @@
     const db = getDatabase(app);
 
     const visitsRef = ref(db, "stats/visits");
+    const uniqueVisitsRef = ref(db, "stats/uniqueVisits");
+    const uniqueDownloadsRef = ref(db, "stats/uniqueDownloads");
     const downloadsRef = ref(db, "stats/downloads");
     const noticeRef = ref(db, "siteNotice");
     const cardsRef = ref(db, "cards");
@@ -324,6 +326,7 @@
     const defaultCards = [
       {
         id: "card_gta_sa",
+        order: 0,
         title: "GTA San Andreas النسخة السعودية",
         tag: "أكشن • عالم مفتوح • MOD • v2.10",
         desc: "نسخة معدلة بالكامل للأندرويد (API 24+) تشمل سيارات شاص وهايلوكس وكامري، جرافيك محسن، ومتوافقة مع أندرويد 11 إلى 16.",
@@ -336,6 +339,7 @@
       },
       {
         id: "card_tenchu",
+        order: 1,
         title: "Tenchu: Shadow Assassins",
         tag: "تسلل • محاكي PSP • نسخة معدلة",
         desc: "لعبة النينجا الشهيرة جاهزة للتشغيل على الأندرويد مع ملفات حفظ وتعديلات الأداء.",
@@ -348,6 +352,7 @@
       },
       {
         id: "card_gta6",
+        order: 2,
         title: "GTA San Andreas 6 — واقعية وسيارات وجرافيك عالي",
         tag: "واقعية • سيارات • جرافيك عالي • GTA 6",
         desc: "تنزيل نسخة جراند سان أندرس 6 بتفاصيل واقعية وسيارات معدلة وجرافيك عالي الجودة عبر تقسيم الملفات مع ملف الـ APK.",
@@ -361,6 +366,7 @@
       },
       {
         id: "card_channels",
+        order: 3,
         title: "قنوات مهرج للشروحات",
         tag: "قنوات مهرج للشروحات",
         desc: "تواصل وتابع جديد مهرج للشروحات عبر إنستقرام وواتساب.",
@@ -375,16 +381,89 @@
       }
     ];
 
-    onValue(visitsRef, (s) => { document.getElementById("visitsCount").textContent = s.val() || 0; });
-    onValue(downloadsRef, (s) => { document.getElementById("downloadsCount").textContent = s.val() || 0; });
+    async function getDeviceId() {
+      const cookieName = "bw_dev_id=";
+      const fromCookie = document.cookie.split("; ").find(r => r.startsWith(cookieName))?.split("=")[1];
+      let id = localStorage.getItem("bw_dev_id") || fromCookie;
 
-    if (!sessionStorage.getItem("moharj_session_visited")) {
-      sessionStorage.setItem("moharj_session_visited", "true");
-      runTransaction(visitsRef, (current) => (current || 0) + 1);
+      if (!id) {
+        const raw = [
+          navigator.userAgent || "",
+          navigator.language || "",
+          navigator.platform || "",
+          screen.width + "x" + screen.height + "x" + screen.colorDepth,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          crypto.randomUUID ? crypto.randomUUID() : String(Math.random())
+        ].join("|");
+
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+        id = "dev_" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 28);
+      }
+
+      localStorage.setItem("bw_dev_id", id);
+      document.cookie = `bw_dev_id=${id}; max-age=31536000; path=/; SameSite=Lax`;
+      return id;
     }
 
-    window.recordDownloadVisitor = function () {
-      runTransaction(downloadsRef, (current) => (current || 0) + 1);
+    let latestUniqueVisits = null;
+    let latestVisits = 0;
+    let latestUniqueDownloads = null;
+    let latestDownloads = 0;
+
+    function syncBadgeCounts() {
+      const v = latestUniqueVisits !== null ? latestUniqueVisits : latestVisits;
+      const d = latestUniqueDownloads !== null ? latestUniqueDownloads : latestDownloads;
+      document.getElementById("visitsCount").textContent = v || 0;
+      document.getElementById("downloadsCount").textContent = d || 0;
+    }
+
+    onValue(uniqueVisitsRef, (s) => { latestUniqueVisits = s.exists() ? (s.val() || 0) : null; syncBadgeCounts(); });
+    onValue(visitsRef, (s) => { latestVisits = s.val() || 0; syncBadgeCounts(); });
+    onValue(uniqueDownloadsRef, (s) => { latestUniqueDownloads = s.exists() ? (s.val() || 0) : null; syncBadgeCounts(); });
+    onValue(downloadsRef, (s) => { latestDownloads = s.val() || 0; syncBadgeCounts(); });
+
+    (async () => {
+      try {
+        const devId = await getDeviceId();
+        const vRef = ref(db, `visitors/${devId}`);
+        const snap = await get(vRef);
+        const now = Date.now();
+
+        if (!snap.exists()) {
+          await set(vRef, { firstSeen: now, lastSeen: now, downloaded: false });
+          await runTransaction(uniqueVisitsRef, (n) => (n || 0) + 1);
+          await runTransaction(visitsRef, (n) => (n || 0) + 1);
+        } else {
+          await set(ref(db, `visitors/${devId}/lastSeen`), now);
+        }
+      } catch (e) {
+        console.warn("Visitor tracking skipped:", e);
+      }
+    })();
+
+    window.recordDownloadVisitor = async function (cardId = "") {
+      try {
+        const devId = await getDeviceId();
+        const vRef = ref(db, `visitors/${devId}`);
+        const snap = await get(vRef);
+        const now = Date.now();
+
+        await runTransaction(downloadsRef, (n) => (n || 0) + 1);
+
+        if (!snap.exists() || !snap.val()?.downloaded) {
+          await set(vRef, {
+            ...(snap.val() || { firstSeen: now }),
+            lastSeen: now,
+            downloaded: true,
+            lastCard: cardId
+          });
+          await runTransaction(uniqueDownloadsRef, (n) => (n || 0) + 1);
+        } else {
+          await set(ref(db, `visitors/${devId}/lastSeen`), now);
+        }
+      } catch (e) {
+        console.warn("Download tracking skipped:", e);
+      }
     };
 
     onValue(noticeRef, (s) => {
@@ -401,15 +480,17 @@
     let seededOnce = false;
     onValue(cardsRef, async (s) => {
       const val = s.val();
+      let list = defaultCards;
       if (!val && !seededOnce) {
         seededOnce = true;
         const map = {};
         defaultCards.forEach(c => { map[c.id] = c; });
         await set(cardsRef, map);
-        window.gamesData = defaultCards;
-      } else {
-        window.gamesData = val ? Object.values(val) : defaultCards;
+        list = defaultCards;
+      } else if (val) {
+        list = Object.values(val);
       }
+      window.gamesData = [...list].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
       window.filterGames();
     });
   </script>
@@ -427,11 +508,11 @@
       const grid = document.getElementById("gamesGrid");
       grid.innerHTML = "";
       list.forEach((game) => {
-        const idx = window.gamesData.indexOf(game);
         const st = getStatusMeta(game.status || "active");
         const label = game.isChannelsCard ? (game.btnText || "قنوات مهرج للشروحات") : (st.disabled ? st.text : (game.btnText || st.text));
         const fitClass = game.isGta6Card ? " gta6-fit" : "";
         const btnAttr = (!game.isChannelsCard && st.disabled) ? "disabled" : "";
+        const safeId = encodeURIComponent(game.id || "");
         grid.innerHTML += `
           <div class="game-card">
             <div class="game-thumb-box">
@@ -443,7 +524,7 @@
                 <div class="game-title">${game.title}</div>
                 <div class="game-desc">${game.desc || ""}</div>
               </div>
-              <button class="btn-open ${!game.isChannelsCard ? st.cls : ""}" ${btnAttr} onclick="openModal(${idx})">${label}</button>
+              <button class="btn-open ${!game.isChannelsCard ? st.cls : ""}" ${btnAttr} onclick="openModalById('${safeId}')">${label}</button>
             </div>
           </div>
         `;
@@ -458,9 +539,11 @@
       renderGames(filtered);
     };
 
-    window.openModal = function (index) {
-      const game = window.gamesData[index];
+    window.openModalById = function (encodedId) {
+      const id = decodeURIComponent(encodedId || "");
+      const game = (window.gamesData || []).find(g => g.id === id);
       if (!game) return;
+
       const modalImgEl = document.getElementById("modalImg");
       modalImgEl.src = game.image;
       modalImgEl.className = game.isGta6Card ? "modal-icon gta6-fit" : "modal-icon";
@@ -478,7 +561,7 @@
         const versions = Array.isArray(game.versions) ? game.versions : [];
         const rowsHtml = versions.map(v => {
           const vSt = v.status || game.status || "active";
-          let btnHtml = `<a class="dl-btn" href="${v.link}" target="_blank" rel="noopener noreferrer" onclick="recordDownloadVisitor()">تحميل ⬇️</a>`;
+          let btnHtml = `<a class="dl-btn" href="${v.link}" target="_blank" rel="noopener noreferrer" onclick="recordDownloadVisitor('${game.id || ""}')">تحميل ⬇️</a>`;
           if (vSt === "issue") btnHtml = `<span class="dl-btn disabled-issue">⚠️ يوجد مشكلة</span>`;
           if (vSt === "soon") btnHtml = `<span class="dl-btn disabled-soon">⏳ قريباً</span>`;
           return `
