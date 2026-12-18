@@ -3,40 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>كشف الجمهور - Black WAD</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+  <title>لوحة التحكم - Black WAD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #09131f;
       --bg-card: #101e2f;
+      --bg-box: #0b1624;
       --primary: #38bdf8;
       --shine: #bae6fd;
       --text-main: #f8fafc;
       --text-muted: #9fb3c8;
       --border: #234161;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.18), transparent 60%),
-        var(--bg-main);
+      background: radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.16), transparent 55%), var(--bg-main);
       color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      padding: 18px 14px 50px;
     }
     .dashboard {
       width: 100%;
-      max-width: 460px;
-      background: linear-gradient(180deg, rgba(125, 211, 252, 0.1) 0%, var(--bg-card) 30%);
+      max-width: 560px;
+      margin: auto;
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.1) 0%, var(--bg-card) 240px);
       border: 1.5px solid var(--primary);
       border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(186, 230, 253, 0.35);
-      text-align: center;
+      padding: 22px 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
+    .top-center { text-align: center; }
     .badge {
       display: inline-block;
       background: rgba(56, 189, 248, 0.16);
@@ -46,57 +46,200 @@
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    h1 {
-      font-size: 22px;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-    .sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
+    h1 { font-size: 22px; font-weight: 900; }
+    .sub { font-size: 13px; color: var(--text-muted); margin: 4px 0 18px; }
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 18px;
     }
     .stat-box {
-      background: var(--bg-main);
+      background: var(--bg-box);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 800; }
+    .stat-value { font-size: 30px; font-weight: 900; color: var(--primary); line-height: 1.2; margin-top: 4px; }
+
+    .panel {
+      background: var(--bg-box);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 12px;
-      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.2);
+      padding: 15px;
+      margin-bottom: 16px;
     }
-    .stat-label {
+    .panel-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--shine);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .row-switch {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
       font-size: 13px;
-      color: var(--text-muted);
       font-weight: 800;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 9px;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #06131f; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .btn-ghost { background: rgba(56, 189, 248, 0.12); color: var(--shine); border: 1px solid var(--border); }
+
+    .notice-preview {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .version-row-box {
+      background: rgba(16, 30, 47, 0.9);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .version-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 8px;
+    }
+    .version-grid input { margin-bottom: 6px; }
+
+    .card-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .card-head {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .card-head img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      flex-shrink: 0;
+    }
+    .card-title { font-size: 14px; font-weight: 900; }
+    .card-tag { font-size: 11px; color: var(--text-muted); }
+
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg-box);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill.active-ok { background: rgba(34, 197, 94, 0.22); border-color: var(--ok); color: #86efac; }
+    .pill.active-err { background: rgba(239, 68, 68, 0.22); border-color: var(--err); color: #fca5a5; }
+    .pill.active-warn { background: rgba(245, 158, 11, 0.22); border-color: var(--warn); color: #fde68a; }
+
+    .ver-manage {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+    .ver-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
       margin-bottom: 6px;
     }
-    .stat-value {
-      font-size: 34px;
-      font-weight: 900;
-      color: var(--primary);
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
-      line-height: 1.2;
-    }
-    .status-line {
-      font-size: 12px;
-      color: #4ade80;
+    .mini-btns { display: flex; gap: 4px; }
+    .mini-btn {
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-box);
+      color: var(--text-main);
+      font-size: 11px;
       font-weight: 800;
+      cursor: pointer;
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .status-line { text-align: center; font-size: 12px; color: #4ade80; font-weight: 800; margin-top: 10px; }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f2942;
+      border: 1px solid var(--primary);
+      color: var(--shine);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      display: none;
+      z-index: 999;
     }
   </style>
 </head>
 <body>
 
   <div class="dashboard">
-    <div class="badge">🔒 لوحة كشف الجمهور الخاصة</div>
-    <h1>Black WAD | مهرج للشروحات</h1>
-    <p class="sub">متابعة مباشرة للزوار والتحميلات بدون احتساب زيارتك</p>
+    <div class="top-center">
+      <div class="badge">🔒 لوحة كشف الجمهور الخاصة</div>
+      <h1>Black WAD | مهرج للشروحات</h1>
+      <p class="sub">إدارة البطاقات، حالة الأزرار، والتنبيهات مباشرة</p>
+    </div>
 
     <div class="stats-grid">
       <div class="stat-box">
@@ -109,12 +252,65 @@
       </div>
     </div>
 
+    <!-- إدارة رسائل وتنبيهات الموقع -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>📢 إدارة رسائل وتنبيهات الموقع</span>
+        <label class="row-switch" style="margin:0;">
+          <input type="checkbox" id="noticeEnabled" style="width:auto;margin:0;">
+          <span>تفعيل</span>
+        </label>
+      </div>
+      <textarea id="noticeInput" placeholder="مثال: ⚠️ تم إيقاف تحميل النسخة مؤقتاً بسبب تحديث الخوادم..."></textarea>
+      <button class="btn btn-primary" id="saveNoticeBtn">+ حفظ / نشر الرسالة</button>
+      <button class="btn btn-danger" id="clearNoticeBtn">🗑️ حذف الرسالة الحالية</button>
+      <div class="notice-preview" id="noticePreview">لا توجد رسالة نشطة حالياً</div>
+    </div>
+
+    <!-- إضافة أو تعديل بطاقة (بدون أسعار) -->
+    <div class="panel">
+      <div class="panel-title">
+        <span id="formTitle">➕ إضافة بطاقة جديدة</span>
+        <button class="mini-btn" id="cancelEditBtn" style="display:none;">إلغاء التعديل</button>
+      </div>
+
+      <input type="text" id="cardTitle" placeholder="اسم النسخة / البطاقة (مثال: GTA San Andreas السعودية)">
+      <input type="text" id="cardTag" placeholder="التصنيف (مثال: أكشن • عالم مفتوح • v2.10)">
+      <input type="url" id="cardImage" placeholder="رابط صورة البطاقة (https://...)">
+      <textarea id="cardDesc" placeholder="وصف مختصر للبطاقة..."></textarea>
+
+      <select id="cardStatus">
+        <option value="active">حالة البطاقة: تشغيل (متاح)</option>
+        <option value="issue">حالة البطاقة: يوجد مشكلة (معطّل)</option>
+        <option value="soon">حالة البطاقة: قريباً (معطّل)</option>
+      </select>
+
+      <div class="version-row-box">
+        <div style="font-size:12px;font-weight:800;color:var(--shine);margin-bottom:6px;">روابط التحميل / النسخ داخل البطاقة</div>
+        <div id="versionInputsList"></div>
+        <button class="btn btn-ghost" type="button" id="addVersionFieldBtn">+ إضافة رابط نسخة آخر</button>
+      </div>
+
+      <button class="btn btn-primary" id="saveCardBtn">💾 حفظ البطاقة في الموقع</button>
+    </div>
+
+    <!-- قائمة البطاقات والتحكم بحالتها -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>🗂️ البطاقات المنشورة</span>
+        <span id="cardsCount" style="font-size:12px;color:var(--primary);">0</span>
+      </div>
+      <div id="cardsList"></div>
+    </div>
+
     <div class="status-line" id="connStatus">● متصل بقاعدة البيانات مباشرة</div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const firebaseConfig = {
       databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
@@ -125,14 +321,218 @@
 
     const visitsRef = ref(db, "stats/visits");
     const downloadsRef = ref(db, "stats/downloads");
+    const noticeRef = ref(db, "siteNotice");
+    const cardsRef = ref(db, "cards");
 
-    onValue(visitsRef, (snapshot) => {
-      document.getElementById("liveVisits").textContent = snapshot.val() || 0;
+    let currentCards = [];
+    let editingCardId = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    function addVersionInputRow(name = "", size = "", link = "", status = "active") {
+      const wrap = document.getElementById("versionInputsList");
+      const box = document.createElement("div");
+      box.className = "version-grid";
+      box.innerHTML = `
+        <input type="text" class="v-name" placeholder="اسم النسخة" value="${name}">
+        <input type="text" class="v-size" placeholder="الحجم (مثال 3.3GB)" value="${size}">
+        <input type="url" class="v-link" placeholder="رابط التحميل" value="${link}" style="grid-column:span 2;">
+        <select class="v-status" style="grid-column:span 2;margin-bottom:8px;">
+          <option value="active" ${status === "active" ? "selected" : ""}>الزر: تشغيل</option>
+          <option value="issue" ${status === "issue" ? "selected" : ""}>الزر: يوجد مشكلة</option>
+          <option value="soon" ${status === "soon" ? "selected" : ""}>الزر: قريباً</option>
+        </select>
+      `;
+      wrap.appendChild(box);
+    }
+
+    function resetForm() {
+      editingCardId = null;
+      document.getElementById("formTitle").textContent = "➕ إضافة بطاقة جديدة";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("cardTitle").value = "";
+      document.getElementById("cardTag").value = "";
+      document.getElementById("cardImage").value = "";
+      document.getElementById("cardDesc").value = "";
+      document.getElementById("cardStatus").value = "active";
+      document.getElementById("versionInputsList").innerHTML = "";
+      addVersionInputRow();
+    }
+
+    document.getElementById("addVersionFieldBtn").addEventListener("click", () => addVersionInputRow());
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    // عدادات الإحصائيات
+    onValue(visitsRef, (s) => { document.getElementById("liveVisits").textContent = s.val() || 0; });
+    onValue(downloadsRef, (s) => { document.getElementById("liveDownloads").textContent = s.val() || 0; });
+
+    // التنبيه العام
+    onValue(noticeRef, (s) => {
+      const data = s.val() || { text: "", enabled: false };
+      document.getElementById("noticeInput").value = data.text || "";
+      document.getElementById("noticeEnabled").checked = !!data.enabled;
+      const prev = document.getElementById("noticePreview");
+      if (data.text && data.enabled) {
+        prev.textContent = "نشط الآن: " + data.text;
+      } else if (data.text) {
+        prev.textContent = "محفوظ (معطّل): " + data.text;
+      } else {
+        prev.textContent = "لا توجد رسالة نشطة حالياً";
+      }
     });
 
-    onValue(downloadsRef, (snapshot) => {
-      document.getElementById("liveDownloads").textContent = snapshot.val() || 0;
+    document.getElementById("saveNoticeBtn").addEventListener("click", async () => {
+      const text = document.getElementById("noticeInput").value.trim();
+      const enabled = document.getElementById("noticeEnabled").checked;
+      await set(noticeRef, { text, enabled });
+      showToast("تم حفظ التنبيه");
     });
+
+    document.getElementById("noticeEnabled").addEventListener("change", async (e) => {
+      const text = document.getElementById("noticeInput").value.trim();
+      await set(noticeRef, { text, enabled: e.target.checked });
+      showToast(e.target.checked ? "تم تفعيل الإشعار" : "تم إيقاف الإشعار");
+    });
+
+    document.getElementById("clearNoticeBtn").addEventListener("click", async () => {
+      await set(noticeRef, { text: "", enabled: false });
+      showToast("تم حذف الرسالة");
+    });
+
+    // حفظ بطاقة جديدة أو تعديل موجودة
+    document.getElementById("saveCardBtn").addEventListener("click", async () => {
+      const title = document.getElementById("cardTitle").value.trim();
+      const tag = document.getElementById("cardTag").value.trim();
+      const image = document.getElementById("cardImage").value.trim() || "https://via.placeholder.com/400x240/101d2b/7dd3fc?text=BLACK+WAD";
+      const desc = document.getElementById("cardDesc").value.trim();
+      const status = document.getElementById("cardStatus").value;
+
+      if (!title) {
+        showToast("اكتب اسم البطاقة أولاً");
+        return;
+      }
+
+      const rows = [...document.querySelectorAll("#versionInputsList .version-grid")];
+      const versions = rows.map(r => ({
+        name: r.querySelector(".v-name").value.trim() || "نسخة التحميل",
+        size: r.querySelector(".v-size").value.trim(),
+        link: r.querySelector(".v-link").value.trim(),
+        status: r.querySelector(".v-status").value
+      })).filter(v => v.link);
+
+      const id = editingCardId || ("card_" + Date.now());
+      const existing = currentCards.find(c => c.id === id);
+
+      const payload = {
+        id,
+        title,
+        tag: tag || "نسخة معدلة",
+        image,
+        desc,
+        status,
+        isGta6Card: existing ? !!existing.isGta6Card : false,
+        isChannelsCard: existing ? !!existing.isChannelsCard : false,
+        channels: existing?.channels || null,
+        versions
+      };
+
+      await set(ref(db, `cards/${id}`), payload);
+      showToast(editingCardId ? "تم تحديث البطاقة" : "تمت إضافة البطاقة");
+      resetForm();
+    });
+
+    // عرض البطاقات والتحكم بحالتها
+    onValue(cardsRef, (snapshot) => {
+      const val = snapshot.val();
+      currentCards = val ? Object.values(val) : [];
+      document.getElementById("cardsCount").textContent = currentCards.length;
+      const list = document.getElementById("cardsList");
+      list.innerHTML = "";
+
+      currentCards.forEach((card) => {
+        const st = card.status || "active";
+        const versions = Array.isArray(card.versions) ? card.versions : [];
+        const verHtml = versions.map((v, idx) => {
+          const vSt = v.status || "active";
+          const label = vSt === "active" ? "تشغيل" : vSt === "issue" ? "يوجد مشكلة" : "قريباً";
+          return `
+            <div class="ver-line">
+              <span>${v.name} <b>(${label})</b></span>
+              <div class="mini-btns">
+                <button class="mini-btn" onclick="setVersionStatus('${card.id}', ${idx}, 'active')">تشغيل</button>
+                <button class="mini-btn" onclick="setVersionStatus('${card.id}', ${idx}, 'issue')">مشكلة</button>
+                <button class="mini-btn" onclick="setVersionStatus('${card.id}', ${idx}, 'soon')">قريباً</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const item = document.createElement("div");
+        item.className = "card-item";
+        item.innerHTML = `
+          <div class="card-head">
+            <img src="${card.image}" alt="${card.title}">
+            <div>
+              <div class="card-title">${card.title}</div>
+              <div class="card-tag">${card.tag || ""}</div>
+            </div>
+          </div>
+          <div class="status-pills">
+            <button class="pill ${st === "active" ? "active-ok" : ""}" onclick="setCardStatus('${card.id}', 'active')">🟢 تشغيل</button>
+            <button class="pill ${st === "issue" ? "active-err" : ""}" onclick="setCardStatus('${card.id}', 'issue')">🔴 يوجد مشكلة</button>
+            <button class="pill ${st === "soon" ? "active-warn" : ""}" onclick="setCardStatus('${card.id}', 'soon')">🟡 قريباً</button>
+          </div>
+          ${verHtml ? `<div class="ver-manage">${verHtml}</div>` : ""}
+          <div class="card-actions">
+            <button class="btn btn-ghost" style="margin:0;" onclick="editCard('${card.id}')">✏️ تعديل</button>
+            <button class="btn btn-danger" style="margin:0;" onclick="deleteCard('${card.id}')">🗑️ حذف</button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    });
+
+    window.setCardStatus = async (id, status) => {
+      await set(ref(db, `cards/${id}/status`), status);
+      showToast("تم تحديث حالة البطاقة");
+    };
+
+    window.setVersionStatus = async (id, idx, status) => {
+      await set(ref(db, `cards/${id}/versions/${idx}/status`), status);
+      showToast("تم تحديث حالة الزر");
+    };
+
+    window.deleteCard = async (id) => {
+      await remove(ref(db, `cards/${id}`));
+      showToast("تم حذف البطاقة");
+    };
+
+    window.editCard = (id) => {
+      const card = currentCards.find(c => c.id === id);
+      if (!card) return;
+      editingCardId = id;
+      document.getElementById("formTitle").textContent = "✏️ تعديل البطاقة";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("cardTitle").value = card.title || "";
+      document.getElementById("cardTag").value = card.tag || "";
+      document.getElementById("cardImage").value = card.image || "";
+      document.getElementById("cardDesc").value = card.desc || "";
+      document.getElementById("cardStatus").value = card.status || "active";
+
+      const wrap = document.getElementById("versionInputsList");
+      wrap.innerHTML = "";
+      const vers = Array.isArray(card.versions) && card.versions.length ? card.versions : [{}];
+      vers.forEach(v => addVersionInputRow(v.name || "", v.size || "", v.link || "", v.status || "active"));
+      window.scrollTo({ top: 240, behavior: "smooth" });
+    };
+
+    addVersionInputRow();
   </script>
 </body>
 </html>
