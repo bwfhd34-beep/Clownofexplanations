@@ -24,7 +24,7 @@
       min-height: 100vh;
       background: radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.16), transparent 55%), var(--bg-main);
       color: var(--text-main);
-      padding: 18px 14px 50px;
+      padding: 18px 14px 55px;
     }
     .dashboard {
       width: 100%;
@@ -87,8 +87,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
       font-size: 13px;
       font-weight: 800;
     }
@@ -105,6 +104,34 @@
     }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); }
     textarea { min-height: 70px; resize: vertical; }
+
+    .upload-box {
+      background: rgba(16, 30, 47, 0.85);
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    .upload-top {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .upload-preview {
+      width: 84px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      display: none;
+      flex-shrink: 0;
+    }
+    .upload-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 700;
+    }
 
     .btn {
       width: 100%;
@@ -158,10 +185,10 @@
       margin-bottom: 10px;
     }
     .card-head img {
-      width: 58px;
-      height: 58px;
+      width: 68px;
+      height: 44px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1px solid var(--primary);
       flex-shrink: 0;
     }
@@ -256,7 +283,7 @@
     <div class="panel">
       <div class="panel-title">
         <span>📢 إدارة رسائل وتنبيهات الموقع</span>
-        <label class="row-switch" style="margin:0;">
+        <label class="row-switch">
           <input type="checkbox" id="noticeEnabled" style="width:auto;margin:0;">
           <span>تفعيل</span>
         </label>
@@ -276,7 +303,20 @@
 
       <input type="text" id="cardTitle" placeholder="اسم النسخة / البطاقة (مثال: GTA San Andreas السعودية)">
       <input type="text" id="cardTag" placeholder="التصنيف (مثال: أكشن • عالم مفتوح • v2.10)">
-      <input type="url" id="cardImage" placeholder="رابط صورة البطاقة (https://...)">
+
+      <!-- اختيار من المعرض + قص تلقائي + تحويل لرابط -->
+      <div class="upload-box">
+        <input type="file" id="galleryFileInput" accept="image/*" style="display:none;">
+        <input type="hidden" id="cardImage">
+        <div class="upload-top">
+          <button type="button" class="btn btn-ghost" id="pickGalleryBtn" style="margin:0;flex:1;">
+            🖼️ اختيار من المعرض (قص تلقائي 800×480)
+          </button>
+          <img id="cardImagePreview" class="upload-preview" alt="معاينة الصورة">
+        </div>
+        <div class="upload-status" id="uploadStatus">لم يتم اختيار صورة بعد</div>
+      </div>
+
       <textarea id="cardDesc" placeholder="وصف مختصر للبطاقة..."></textarea>
 
       <select id="cardStatus">
@@ -312,9 +352,14 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
+    // إعدادات Firebase
     const firebaseConfig = {
       databaseURL: "https://shbsbsbsbsb-941f1-default-rtdb.firebaseio.com/"
     };
+
+    // إعدادات Cloudinary (اختياري لرفع الصور كروابط خارجية؛ إذا تُركت فارغة يُستخدم الضغط المحلي السريع)
+    const CLOUDINARY_CLOUD_NAME = "";
+    const CLOUDINARY_UPLOAD_PRESET = "";
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
@@ -327,6 +372,12 @@
     let currentCards = [];
     let editingCardId = null;
 
+    const galleryInput = document.getElementById("galleryFileInput");
+    const pickGalleryBtn = document.getElementById("pickGalleryBtn");
+    const cardImageInput = document.getElementById("cardImage");
+    const previewImg = document.getElementById("cardImagePreview");
+    const uploadStatus = document.getElementById("uploadStatus");
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -334,6 +385,86 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
     }
+
+    function setPreviewImage(src) {
+      cardImageInput.value = src || "";
+      if (src) {
+        previewImg.src = src;
+        previewImg.style.display = "block";
+      } else {
+        previewImg.removeAttribute("src");
+        previewImg.style.display = "none";
+      }
+    }
+
+    // قص الصورة تلقائياً لمقاس البطاقة (800x480) بدون تشويه
+    function cropToCardCanvas(file, targetW = 800, targetH = 480) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+
+          const targetRatio = targetW / targetH;
+          const srcRatio = img.width / img.height;
+
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (srcRatio > targetRatio) {
+            sw = img.height * targetRatio;
+            sx = (img.width - sw) / 2;
+          } else {
+            sh = img.width / targetRatio;
+            sy = (img.height - sh) / 2;
+          }
+
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+          URL.revokeObjectURL(url);
+          resolve(canvas);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    pickGalleryBtn.addEventListener("click", () => galleryInput.click());
+
+    galleryInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      try {
+        uploadStatus.textContent = "⏳ جاري قص الصورة بالمقاس المطلوب...";
+        const canvas = await cropToCardCanvas(file, 800, 480);
+
+        if (CLOUDINARY_CLOUD_NAME && CLOUDINARY_UPLOAD_PRESET) {
+          uploadStatus.textContent = "⏳ جاري رفع الصورة وتحويلها لرابط...";
+          const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.85));
+          const formData = new FormData();
+          formData.append("file", blob, "card.jpg");
+          formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+          const resp = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+            method: "POST",
+            body: formData
+          });
+          const data = await resp.json();
+          if (!data.secure_url) throw new Error("فشل رفع الصورة");
+
+          setPreviewImage(data.secure_url);
+          uploadStatus.textContent = "✅ تم القص والرفع وتحويلها لرابط جاهز";
+        } else {
+          // بديل سريع بدون حساب خارجي (مضغوط داخل اللوحة)
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          setPreviewImage(dataUrl);
+          uploadStatus.textContent = "✅ تم القص والتحويل تلقائياً (وضع محلي مضغوط)";
+        }
+      } catch (err) {
+        uploadStatus.textContent = "❌ تعذر معالجة الصورة، جرّب صورة أخرى";
+      }
+    });
 
     function addVersionInputRow(name = "", size = "", link = "", status = "active") {
       const wrap = document.getElementById("versionInputsList");
@@ -358,9 +489,11 @@
       document.getElementById("cancelEditBtn").style.display = "none";
       document.getElementById("cardTitle").value = "";
       document.getElementById("cardTag").value = "";
-      document.getElementById("cardImage").value = "";
       document.getElementById("cardDesc").value = "";
       document.getElementById("cardStatus").value = "active";
+      setPreviewImage("");
+      galleryInput.value = "";
+      uploadStatus.textContent = "لم يتم اختيار صورة بعد";
       document.getElementById("versionInputsList").innerHTML = "";
       addVersionInputRow();
     }
@@ -409,7 +542,7 @@
     document.getElementById("saveCardBtn").addEventListener("click", async () => {
       const title = document.getElementById("cardTitle").value.trim();
       const tag = document.getElementById("cardTag").value.trim();
-      const image = document.getElementById("cardImage").value.trim() || "https://via.placeholder.com/400x240/101d2b/7dd3fc?text=BLACK+WAD";
+      const image = cardImageInput.value.trim() || "https://via.placeholder.com/800x480/101d2b/7dd3fc?text=BLACK+WAD";
       const desc = document.getElementById("cardDesc").value.trim();
       const status = document.getElementById("cardStatus").value;
 
@@ -521,9 +654,10 @@
       document.getElementById("cancelEditBtn").style.display = "inline-block";
       document.getElementById("cardTitle").value = card.title || "";
       document.getElementById("cardTag").value = card.tag || "";
-      document.getElementById("cardImage").value = card.image || "";
       document.getElementById("cardDesc").value = card.desc || "";
       document.getElementById("cardStatus").value = card.status || "active";
+      setPreviewImage(card.image || "");
+      uploadStatus.textContent = card.image ? "صورة البطاقة الحالية جاهزة" : "لم يتم اختيار صورة بعد";
 
       const wrap = document.getElementById("versionInputsList");
       wrap.innerHTML = "";
