@@ -353,21 +353,6 @@
 
     const INSTAGRAM_LINK = "https://www.instagram.com/joker_akm2?lqvp=cnlleHExemd6ZzIy";
     const WHATSAPP_LINK = "https://chat.whatsapp.com/KL1BqikdDN1JkqDBJWce9U?s=cl&p=a&iam=2";
-    const GOFILE_LINK = "https://gofile.io/d/e9af3cf6-c443-4922-9e3c-9fa8da2a8721";
-
-    const gofileCard = {
-      id: "card_gofile_vault",
-      order: 2.5,
-      title: "مجلد Gofile الجديد — رفع وتحميل الملفات",
-      tag: "Gofile • الاستضافة الجديدة • تحميل مباشر",
-      desc: "الدخول المباشر إلى مجلد حسابك الجديد على Gofile الذي يحتوي على الملفات المرفوعة.",
-      image: "https://via.placeholder.com/400x240/101d2b/7dd3fc?text=GOFILE+NEW",
-      btnText: "فتح مجلد Gofile ⬇️",
-      status: "active",
-      versions: [
-        { name: "مجلد Gofile الكامل", size: "", link: GOFILE_LINK, status: "active" }
-      ]
-    };
 
     const defaultCards = [
       {
@@ -410,11 +395,9 @@
         status: "active",
         versions: [
           { name: "ملفات نسخه جراند 6", size: "3.5GB", link: "https://gofile.io/d/ed5ea394-5243-4dd1-8aa6-b87150cdd7ad", status: "active" },
-          { name: "ملف APK", size: "", link: "https://gofile.io/d/GwtbtJm0", status: "active" },
-          { name: "مجلد Gofile الجديد (حسابك)", size: "", link: GOFILE_LINK, status: "active" }
+          { name: "ملف APK", size: "", link: "https://gofile.io/d/GwtbtJm0", status: "active" }
         ]
       },
-      gofileCard,
       {
         id: "card_channels",
         order: 3,
@@ -550,18 +533,16 @@
         const map = {};
         defaultCards.forEach((c) => { map[c.id] = c; });
         await set(cardsRef, map);
+        window.gamesData = [...defaultCards];
+      } else if (orderedList.length) {
+        window.gamesData = orderedList.sort((a, b) => {
+          const diff = normalizeOrder(a.order) - normalizeOrder(b.order);
+          if (diff !== 0) return diff;
+          return String(a.id).localeCompare(String(b.id));
+        });
+      } else {
+        window.gamesData = [...defaultCards];
       }
-
-      const base = orderedList.length ? [...orderedList] : [...defaultCards];
-      if (!base.some(c => c.id === gofileCard.id)) {
-        base.push(gofileCard);
-      }
-
-      window.gamesData = base.sort((a, b) => {
-        const diff = normalizeOrder(a.order) - normalizeOrder(b.order);
-        if (diff !== 0) return diff;
-        return String(a.id).localeCompare(String(b.id));
-      });
 
       window.filterGames();
     });
