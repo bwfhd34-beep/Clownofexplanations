@@ -178,21 +178,31 @@
       padding: 20px;
       position: relative;
       margin: auto;
+      z-index: 205;
     }
     .close-btn {
       position: absolute;
-      top: 15px;
-      left: 15px;
-      background: #1e354d;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.94);
       color: var(--accent);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      width: 34px;
-      height: 34px;
+      border: 1.5px solid rgba(125, 211, 252, 0.75);
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      font-size: 18px;
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 900;
       cursor: pointer;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
     }
     .modal-icon-box {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 230px;
       border-radius: 14px;
@@ -304,9 +314,9 @@
     <div class="games-grid" id="gamesGrid"></div>
   </div>
 
-  <div class="modal" id="gameModal">
+  <div class="modal" id="gameModal" onclick="if(event.target === this) closeModal()">
     <div class="modal-content">
-      <button class="close-btn" onclick="closeModal()">✕</button>
+      <button type="button" class="close-btn" aria-label="رجوع" onclick="closeModal()">+</button>
       <div class="modal-icon-box">
         <img id="modalImg" class="modal-icon" src="" alt="">
       </div>
@@ -681,6 +691,10 @@
       videoBox.style.display = "none";
       document.getElementById("gameModal").classList.remove("active");
     };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") window.closeModal();
+    });
   </script>
 </body>
 </html>
